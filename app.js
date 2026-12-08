@@ -17,7 +17,7 @@
   function defaults() {
     return {
       settings: { entryZone: "PT", displayZone: "PT", menTerm: 95, womenTerm: 105, otherTerm: 0,
-        appPretip: 90, pretipBreak: 180, tipAfter: 360, minBeforeTip: 60 },
+        appPretip: 90, pretipBreak: 180, tipAfter: 360, minBeforeTip: 60, minSegment: 30 },
       games: SAMPLE.map(function (g, i) { return Object.assign({ id: "g" + i }, g); }),
       calc: { mode: "fwd", anchor: "", rows: [{ label: "Terminal", dur: "1:35" }] },
       quick: { t: "", op: "+", d: "", a: "", b: "" },
@@ -93,7 +93,7 @@
           '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></div>' +
           '<div class="small muted" style="margin-top:10px">Ending game off CW by</div><div class="quick" style="margin-top:4px">' +
           q("1 · On time", byKey.ontime && tm(byKey.ontime.offBy), "g") +
-          q("2 · Short pretip", byKey.short ? tm(byKey.short.offBy) : "—", "b") +
+          q("2 · Late start", byKey.short ? tm(byKey.short.offBy) : "—", "b") +
           q("3 · Runs long", byKey.long ? tm(byKey.long.offBy) : "—", "y") +
           '</div></summary><div class="tiers">';
         ho.tiers.forEach(function (t, k) {
@@ -101,6 +101,7 @@
           if (t.offBy != null) h += '<span><span class="lab">Off CW by </span><span class="t y">' + tm(t.offBy) + '</span></span>';
           else if (t.after != null) h += '<span><span class="lab">Off CW after </span><span class="t y">' + tm(t.after) + '</span></span>';
           h += '<span><span class="lab">Next on CW </span><span class="t g">' + (t.cwAt != null ? tm(t.cwAt) : esc(t.cwText)) + '</span></span>';
+          if (t.latest != null) h += '<span><span class="lab">Start no later than </span><span class="t g">' + tm(t.latest) + '</span></span>';
           if (t.hard != null) h += '<span><span class="lab">HARD to break </span><span class="t b">' + tm(t.hard) + '</span></span>' +
             '<span><span class="lab">Back </span><span class="t">' + tm(t.back) + '</span> <span class="lab">(' + AT.fmtDur(t.cushion) + ' before tip)</span></span>';
           h += '</div><div class="wh">' + esc(t.what) + '</div></div></div>';
@@ -263,12 +264,12 @@
       '<div><label class="f">Show times in</label>' + z("displayZone") + '</div></div>' +
       '<h2>TERMINAL BREAKS</h2><div class="panel grid3">' + f("menTerm", "Men's") + f("womenTerm", "Women's") + f("otherTerm", "Other") + '</div>' +
       '<h2>PRETIP</h2><div class="panel grid2">' + f("appPretip", "Pretip segment") + f("pretipBreak", "Pretip break") +
-      f("tipAfter", "Tip after on-air") + f("minBeforeTip", "Min game before tip") + '</div>' +
+      f("tipAfter", "Tip after on-air") + f("minBeforeTip", "Min game before tip") + f("minSegment", "Min late-start segment") + '</div>' +
       '<h2>HOW THE MATH WORKS</h2><div class="panel small" style="line-height:1.6">' +
       '<div><b>S</b> = next game\'s on-air time · <b>T</b> = ending game\'s terminal (' + AT.fmtDur(s.menTerm) + ' men / ' + AT.fmtDur(s.womenTerm) + ' women)</div>' +
       '<div style="margin-top:8px"><span class="t">TIP</span> = S + ' + AT.fmtDur(s.tipAfter) + '</div>' +
       '<div><span class="t g">1 ON TIME</span> off CW by S − T → CW has it at S</div>' +
-      '<div><span class="t b">2 SHORT</span> crew HARD to break at S + ' + AT.fmtDur(hold) + ' (tip − ' + AT.fmtDur(s.minBeforeTip) + ' − ' + AT.fmtDur(s.pretipBreak) + '); off CW by that − T</div>' +
+      '<div><span class="t b">2 LATE START</span> no app open; starts late on CW when terminal ends. Crew HARD to break at S + ' + AT.fmtDur(hold) + ' (tip − ' + AT.fmtDur(s.minBeforeTip) + ' − ' + AT.fmtDur(s.pretipBreak) + '). Needs ' + AT.fmtDur(s.minSegment) + ' of segment, so start by S + ' + AT.fmtDur(hold - s.minSegment) + '; off CW by that − T</div>' +
       '<div><span class="t y">3 LONG</span> CW joins out of pretip break at S + ' + AT.fmtDur(join) + '; off CW by that − T</div>' +
       '<div><span class="t" style="color:var(--orange)">4 VERY LONG</span> off after tier 3 → CW joins at first in-game break</div>' +
       '<div class="muted" style="margin-top:8px">Clock math is plain seconds: 2:15:00 PM = 51,300 s past midnight. Subtract 95 s (1:35) → 51,205 s = 2:13:25 PM. Past midnight wraps around.</div></div>' +

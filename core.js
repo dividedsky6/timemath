@@ -106,8 +106,9 @@
   /*
    The four handoff tiers. S = next game's on-air time, T = ending game's terminal break.
      1 ON TIME       off CW by S − T                  → CW has next game at S (full pretip)
-     2 SHORT PRETIP  hard = S + tip − minBeforeTip − pretipBreak
-                     off CW by hard − T               → CW joins when terminal ends; crew HARD to break at hard
+     2 LATE START    hard = S + tip − minBeforeTip − pretipBreak; latest = hard − minSegment
+                     off CW by latest − T             → no app open; CW (and app) start late when terminal ends;
+                                                        crew HARD to break at hard
      3 RUNS LONG     join = S + appPretip + pretipBreak
                      off CW by join − T               → CW joins out of pretip break at join
      4 VERY LONG     off after tier 3                 → CW joins out of first in-game break
@@ -125,11 +126,13 @@
       what: "Full pretip segment on CW." });
     var hard = tip - s.minBeforeTip - s.pretipBreak;
     var join = S + s.appPretip + s.pretipBreak;
-    if (hard > S && hard - T < join - T) {
-      tiers.push({ key: "short", name: "Short pretip", offBy: hard - T, cwAt: null, hard: hard,
-        cwText: "When terminal ends",
+    var latest = hard - (s.minSegment || 0); // latest late start that still airs the minimum segment
+    if (latest > S && latest - T < join - T) {
+      tiers.push({ key: "short", name: "Late start on CW", offBy: latest - T, cwAt: null, latest: latest, hard: hard,
         back: hard + s.pretipBreak, cushion: tip - hard - s.pretipBreak,
-        what: "Game crew HARD into " + fmtDur(s.pretipBreak) + " pretip break." });
+        cwText: "Late start when terminal ends",
+        what: "Does NOT open on the ESPN App. Starts late on the CW the moment the terminal ends; the app comes up with it. Crew goes HARD into the " +
+          fmtDur(s.pretipBreak) + " pretip break." });
     }
     tiers.push({ key: "long", name: "Runs long", offBy: join - T, cwAt: join,
       what: "Opens on ESPN App. CW joins out of the " + fmtDur(s.pretipBreak) + " pretip break." });

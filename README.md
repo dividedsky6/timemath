@@ -35,7 +35,7 @@ Edit or re-upload files on GitHub. The app picks up the new version the next tim
 - **S** = next game's on-air time, **T** = ending game's terminal break
 - **Tip** = S + tip-after (default 6:00)
 - **1 On time:** ending game off CW by S − T → CW has the next game at S
-- **2 Short pretip:** crew HARD into pretip break at tip − min-before-tip − break length (default S + 2:00); ending game off CW by that − T
+- **2 Late start on CW:** the game does not open on the app. It starts late on the CW (app comes up with it) the moment the terminal ends. Crew goes HARD into the pretip break at tip − min-before-tip − break length (default S + 2:00). To air at least the min late-start segment (default :30), it must start by S + 1:30, so the ending game is off CW by S + 1:30 − T
 - **3 Runs long:** CW joins out of pretip break at S + pretip segment + break (default S + 4:30); ending game off CW by that − T
 - **4 Very long:** off after tier 3 → CW joins at the first in-game break
 
