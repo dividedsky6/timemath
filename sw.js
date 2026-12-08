@@ -1,5 +1,5 @@
 // Network-first so updates pushed to GitHub show up; falls back to cache offline.
-const CACHE = "air-traffic-v2";
+const CACHE = "air-traffic-v3";
 const FILES = ["./", "./index.html", "./core.js", "./app.js", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });

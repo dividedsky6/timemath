@@ -149,10 +149,10 @@
     h += '<h2>QUICK MATH</h2><div class="panel"><label class="f">Time ± length</label>' +
       '<div class="eq"><input id="qt" placeholder="7:05p" value="' + esc(k.t) + '"><button class="op" id="qop">' + (k.op === "-" ? "−" : "+") + '</button>' +
       '<input id="qd" placeholder="1:35" value="' + esc(k.d) + '"></div>' +
-      '<div class="result"><span class="small muted">=</span><span class="big" id="qres">—</span></div></div>' +
+      '<div class="eqline t muted" id="qeq">time + length =</div><div class="result" style="justify-content:flex-end;padding-top:2px"><span class="big" id="qres">—</span></div></div>' +
       '<div class="panel"><label class="f">Time between two times</label>' +
       '<div class="grid2"><input id="qa" placeholder="From  2:58:25p" value="' + esc(k.a) + '"><input id="qb" placeholder="To  3:04:30p" value="' + esc(k.b) + '"></div>' +
-      '<div class="result"><span class="small muted" id="qnote">=</span><span class="big" id="qdiff">—</span></div></div>' +
+      '<div class="eqline t muted" id="qnote">from → to =</div><div class="result" style="justify-content:flex-end;padding-top:2px"><span class="big" id="qdiff">—</span></div></div>' +
       '<div class="hint">Times: 2:15p · 2:15:30 PM · 14:15. Lengths: 1:35 · :60 · 95 (seconds) · 1:02:30.</div>';
     view.innerHTML = h;
     calcUpdate();
@@ -186,6 +186,8 @@
 
     var k = state.quick;
     var qt = AT.parseTime(k.t), qd = AT.parseDur(k.d);
+    var opSym = k.op === "-" ? "−" : "+";
+    setText("qeq", (qt !== null ? AT.fmtTime(qt) : "time") + "  " + opSym + "  " + (qd !== null ? AT.fmtDur(qd) : "length") + "  =");
     setText("qres", qt !== null && qd !== null ? AT.fmtTime(k.op === "-" ? qt - qd : qt + qd) : "—");
     mark("qt", k.t, qt); mark("qd", k.d, qd);
     var qa = AT.parseTime(k.a), qb = AT.parseTime(k.b);
@@ -194,8 +196,8 @@
       var diff = qb - qa, wrap = diff < 0;
       if (wrap) diff += 86400;
       setText("qdiff", AT.fmtDur(diff));
-      setText("qnote", wrap ? "= (past midnight)" : "=");
-    } else setText("qdiff", "—");
+      setText("qnote", AT.fmtTime(qa) + "  →  " + AT.fmtTime(qb) + "  =" + (wrap ? "  (past midnight)" : ""));
+    } else { setText("qdiff", "—"); setText("qnote", (qa !== null ? AT.fmtTime(qa) : "from") + "  →  " + (qb !== null ? AT.fmtTime(qb) : "to") + "  ="); }
     save();
   }
   function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
