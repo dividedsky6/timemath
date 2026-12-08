@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Air Traffic</title>
 <meta name="claude:search" content="A dark phone app for broadcast traffic timing. It lists each game handoff with foldable cards showing when the ending game must be off air and when the next game joins, plus a commercial time calculator that adds break lengths to a time of day. Similar to a rundown sheet or a TV master control clock.">
 <meta name="theme-color" content="#0b0f17">
@@ -21,6 +21,8 @@
   --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,button,input,select,summary{touch-action:manipulation} /* no double-tap zoom */
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{position:sticky;top:0;z-index:5;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   padding:calc(10px + var(--safe-t)) 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="80%">
+      <stop offset="0" stop-color="#1d2a3f"/><stop offset="1" stop-color="#070a10"/>
+    </radialGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ff2e4d"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g transform="translate(512 512) scale(1.12) translate(-512 -505)">
+  <!-- clock ring -->
+  <circle cx="512" cy="540" r="300" fill="none" stroke="#243247" stroke-width="44"/>
+  <!-- the countdown arc: 12 o'clock to ~4 o'clock -->
+  <path d="M512 240 A300 300 0 0 1 771.8 690" fill="none" stroke="url(#arc)" stroke-width="44" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- tick marks -->
+  <g stroke="#e8eef6" stroke-width="18" stroke-linecap="round">
+    <line x1="512" y1="300" x2="512" y2="336"/>
+    <line x1="752" y1="540" x2="716" y2="540"/>
+    <line x1="512" y1="780" x2="512" y2="744"/>
+    <line x1="272" y1="540" x2="308" y2="540"/>
+  </g>
+  <!-- hands -->
+  <line x1="512" y1="540" x2="512" y2="392" stroke="#e8eef6" stroke-width="30" stroke-linecap="round"/>
+  <line x1="512" y1="540" x2="640" y2="614" stroke="#ff3b55" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="512" cy="540" r="34" fill="#ff3b55"/>
+  <circle cx="512" cy="540" r="12" fill="#070a10"/>
+  <!-- stopwatch crown + tally -->
+  <rect x="462" y="150" width="100" height="42" rx="14" fill="#e8eef6"/>
+  <rect x="496" y="186" width="32" height="40" fill="#e8eef6"/>
+  <circle cx="770" cy="262" r="30" fill="#ff3b55" filter="url(#glow)"/>
+</g>
+</svg>
