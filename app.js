@@ -70,53 +70,60 @@
     var items = AT.rundown(state.games, s);
     if (!items.length) { view.innerHTML = '<div class="empty">No games yet.<br><br><button class="btn" data-go="games">Add the schedule</button></div>'; return; }
     var now = nowAbs();
+    // Handoffs keyed by the INCOMING game, so each game's card holds its own options
+    var into = {};
+    items.forEach(function (it) { if (it.handoff) into[it.next.id] = { from: it.game, ho: it.handoff }; });
     var nextId = null;
-    for (var i = 0; i < items.length; i++) if (items[i].handoff && items[i].next.absStart + s.tipAfter > now) { nextId = items[i].game.id; break; }
+    for (var i = 0; i < items.length; i++) { var gg = items[i].game; if (gg.absStart + s.tipAfter > now) { nextId = gg.id; break; } }
 
     var h = '<div class="row" style="justify-content:space-between;margin:2px 2px 0">' +
-      '<span class="small muted">Times in <b class="r">' + s.displayZone + '</b> · tap a handoff to unfold</span>' +
+      '<span class="small muted">Times in <b class="r">' + s.displayZone + '</b> · tap a game to unfold</span>' +
       '<span class="row"><button class="btn sm ghost" data-fold="open">Unfold all</button><button class="btn sm ghost" data-fold="close">Fold</button></span></div>';
     var lastDay = null;
     items.forEach(function (it) {
-      var g = it.game, dd = disp(g.absStart);
+      var g = it.game, dd = disp(g.absStart), inc = into[g.id], isNext = g.id === nextId;
       if (dd.dateKey !== lastDay) { h += '<div class="day">' + dd.dayLabel + '</div>'; lastDay = dd.dateKey; }
-      h += '<div class="oncw"><span class="t">' + tmShort(g.absStart) + '–' + tmShort(g.absEnd) + '</span><span>' + esc(g.title) +
-        ' · <span class="small">' + esc(AT.kindLabel(g, s)) + '</span></span></div>';
+      var key = "in:" + g.id;
+      var open = openCards[key] !== undefined ? openCards[key] : isNext;
+      var tipAbs = g.kind === "O" ? null : g.absStart + s.tipAfter;
+      var head = '<div class="hd"><div class="title">' + tmShort(g.absStart) + ' · ' + esc(g.title) + (isNext ? '<span class="nextbadge">NEXT</span>' : '') +
+        '<div class="from">' + (inc ? 'after ' + esc(inc.from.title) + ' · ' + esc(AT.kindLabel(inc.from, s)) : 'Clean start · nothing ahead of it on the CW') + '</div></div>' +
+        (tipAbs !== null ? '<span class="tipbadge">TIP ' + tm(tipAbs) + '</span>' : '');
+      // footer: how this game gets off the CW
+      var foot = '<div class="foot"><span class="lab">Ends ' + tmShort(g.absEnd) + ' · off CW on time by </span><span class="t y">' + tm(it.offOnTime) + '</span>' +
+        '<span class="lab"> (' + esc(AT.kindLabel(g, s)) + ')</span><div class="lab" style="margin-top:2px">' +
+        (it.next ? '➜ Hands off to ' + esc(it.next.title) + ' · see its card'
+          : it.gapTo ? 'Next on CW: ' + esc(it.gapTo.title) + ' at ' + tmShort(it.gapTo.absStart) + ' (' + AT.fmtDur(it.gapTo.absStart - g.absEnd) + ' gap)'
+          : 'End of schedule') + '</div></div>';
 
-      if (it.handoff) {
-        var ho = it.handoff, nx = it.next, isNext = g.id === nextId;
-        var open = openCards[g.id] !== undefined ? openCards[g.id] : isNext;
-        var byKey = {}; ho.tiers.forEach(function (t) { byKey[t.key] = t; });
-        h += '<details class="card' + (isNext ? ' next' : '') + '" data-card="' + g.id + '"' + (open ? ' open' : '') + '><summary>' +
-          '<div class="hd"><div class="title">' + tmShort(nx.absStart) + ' ➜ ' + esc(nx.title) + (isNext ? '<span class="nextbadge">NEXT</span>' : '') +
-          '<div class="from">from ' + esc(g.title) + ' · ' + esc(AT.kindLabel(g, s)) + '</div></div>' +
-          '<span class="tipbadge">TIP ' + tm(ho.tip) + '</span>' +
+      if (inc) {
+        var ho = inc.ho, byKey = {};
+        ho.tiers.forEach(function (t) { byKey[t.key] = t; });
+        h += '<details class="card' + (isNext ? ' next' : '') + '" data-card="' + key + '"' + (open ? ' open' : '') + '><summary>' + head +
           '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></div>' +
-          '<div class="small muted" style="margin-top:10px">Ending game off CW by</div><div class="quick" style="margin-top:4px">' +
+          '<div class="small muted" style="margin-top:10px">' + esc(inc.from.title) + ' off CW by</div><div class="quick" style="margin-top:4px">' +
           q("1 · On time", byKey.ontime && tm(byKey.ontime.offBy), "g") +
           q("2 · Late start", byKey.short ? tm(byKey.short.offBy) : "—", "b") +
           q("3 · Runs long", byKey.long ? tm(byKey.long.offBy) : "—", "y") +
           '</div></summary><div class="tiers">';
         ho.tiers.forEach(function (t, k) {
           h += '<div class="tier ' + t.key + '"><div class="n">' + (k + 1) + '</div><div><div class="nm">' + t.name + '</div><div class="ln">';
-          if (t.offBy != null) h += '<span><span class="lab">Off CW by </span><span class="t y">' + tm(t.offBy) + '</span></span>';
-          else if (t.after != null) h += '<span><span class="lab">Off CW after </span><span class="t y">' + tm(t.after) + '</span></span>';
-          h += '<span><span class="lab">Next on CW </span><span class="t g">' + (t.cwAt != null ? tm(t.cwAt) : esc(t.cwText)) + '</span></span>';
+          if (t.offBy != null) h += '<span><span class="lab">' + esc(shortName(inc.from.title)) + ' off CW by </span><span class="t y">' + tm(t.offBy) + '</span></span>';
+          else if (t.after != null) h += '<span><span class="lab">' + esc(shortName(inc.from.title)) + ' off CW after </span><span class="t y">' + tm(t.after) + '</span></span>';
+          h += '<span><span class="lab">This game on CW </span><span class="t g">' + (t.cwAt != null ? tm(t.cwAt) : esc(t.cwText)) + '</span></span>';
           if (t.latest != null) h += '<span><span class="lab">Start no later than </span><span class="t g">' + tm(t.latest) + '</span></span>';
           if (t.hard != null) h += '<span><span class="lab">HARD to break </span><span class="t b">' + tm(t.hard) + '</span></span>' +
             '<span><span class="lab">Back </span><span class="t">' + tm(t.back) + '</span> <span class="lab">(' + AT.fmtDur(t.cushion) + ' before tip)</span></span>';
           h += '</div><div class="wh">' + esc(t.what) + '</div></div></div>';
         });
-        h += '</div></details>';
+        h += '</div>' + foot + '</details>';
       } else {
-        h += '<div class="card endcard"><div><div class="lab">' + esc(g.title) + ' · off CW by</div><div class="t y" style="font-size:17px">' + tm(it.offOnTime) + '</div></div>' +
-          '<div style="margin-left:auto;text-align:right" class="lab">' +
-          (it.gapTo ? 'Next on CW: ' + tmShort(it.gapTo.absStart) + '<br><span class="small">' + AT.fmtDur(it.gapTo.absStart - g.absEnd) + ' gap</span>' : 'End of schedule') +
-          '</div></div>';
+        h += '<div class="card' + (isNext ? ' next' : '') + '"><div style="padding:12px 14px 0">' + head + '</div></div>' + foot + '</div>';
       }
     });
     view.innerHTML = h;
   }
+  function shortName(t) { var x = String(t).split(":"); return (x.length > 1 ? x.slice(1).join(":") : t).trim(); }
   function q(lab, val, cls) { return '<div class="qcell"><div class="lab">' + lab + '</div><div class="t ' + cls + '">' + (val || "—") + '</div></div>'; }
 
   /* ---------------- TIME MATH ---------------- */
