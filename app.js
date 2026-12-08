@@ -63,7 +63,8 @@
   var view = document.getElementById("view");
 
   /* ---------------- RUNDOWN ---------------- */
-  var openCards = {};
+  if (!state.openCards || typeof state.openCards !== "object") state.openCards = {};
+  var openCards = state.openCards;
   function renderRundown() {
     var s = S();
     var items = AT.rundown(state.games, s);
@@ -216,8 +217,21 @@
     var h = '<div class="row" style="justify-content:space-between;margin:4px 2px 4px">' +
       '<span class="small muted">Enter times in <b class="r">' + s.entryZone + '</b> (change under Breaks)</span>' +
       '<button class="btn sm red" data-addgame>+ Add game</button></div>';
-    sortedGames().forEach(function (g) {
-      h += '<div class="panel game ' + esc(g.kind) + '" data-gid="' + g.id + '">' +
+    var sg = sortedGames(), z = s.entryZone;
+    function absOf(g, f) { var t = AT.parseTime(g[f]); return t === null || !g.date ? null : AT.toAbs(g.date, t, z); }
+    sg.forEach(function (g, i) {
+      var warn = "", nx = sg[i + 1];
+      if (nx) {
+        var a = absOf(g, "start"), b = absOf(g, "end"), c = absOf(nx, "start");
+        if (a !== null && b !== null && c !== null) {
+          if (b <= a) b += 86400;
+          var gap = c - b;
+          if (gap !== 0 && Math.abs(gap) <= 1800)
+            warn = '<div class="small" style="color:var(--orange);margin-bottom:8px">⚠ Ends ' + esc(g.end) + ' but the next game starts ' + esc(nx.start) +
+              (nx.date !== g.date ? ' on ' + esc(nx.date) : '') + '. They don\'t connect, so there are no handoff options. Make them match.</div>';
+        }
+      }
+      h += '<div class="panel game ' + esc(g.kind) + '" data-gid="' + g.id + '">' + warn +
         '<input type="text" class="txt" data-g="title" value="' + esc(g.title) + '" placeholder="Game / program" style="margin-bottom:8px">' +
         '<div class="grid3"><div><label class="f">Date</label><input type="date" data-g="date" value="' + esc(g.date) + '" style="font-size:14px;padding:9px 6px"></div>' +
         '<div><label class="f">On air</label><input data-g="start" value="' + esc(g.start) + '"></div>' +
@@ -291,14 +305,14 @@
   });
 
   view.addEventListener("toggle", function (e) {
-    var d = e.target; if (d.dataset && d.dataset.card) openCards[d.dataset.card] = d.open;
+    var d = e.target; if (d.dataset && d.dataset.card) { openCards[d.dataset.card] = d.open; save(); }
   }, true);
 
   view.addEventListener("click", function (e) {
     var t = e.target.closest("button,[data-go]"); if (!t) return;
     var ds = t.dataset, c = state.calc;
     if (ds.go) return go(ds.go);
-    if (ds.fold) { document.querySelectorAll("details.card").forEach(function (d) { d.open = ds.fold === "open"; openCards[d.dataset.card] = d.open; }); return; }
+    if (ds.fold) { document.querySelectorAll("details.card").forEach(function (d) { d.open = ds.fold === "open"; openCards[d.dataset.card] = d.open; }); save(); return; }
     if (ds.mode) { c.mode = ds.mode; save(); return renderCalc(); }
     if (ds.now) { c.anchor = AT.fmtTime(nowSecsDisplay()); save(); return renderCalc(); }
     if (ds.preset) { c.rows.push({ label: ds.label, dur: ds.preset }); save(); return renderCalc(); }
