@@ -296,7 +296,10 @@
       '<div><span class="t y">3 LONG</span> CW joins out of pretip break at S + ' + AT.fmtDur(join) + '; off CW by that − T</div>' +
       '<div><span class="t" style="color:var(--orange)">4 VERY LONG</span> off after tier 3 → CW joins at first in-game break</div>' +
       '<div class="muted" style="margin-top:8px">Clock math is plain seconds: 2:15:00 PM = 51,300 s past midnight. Subtract 95 s (1:35) → 51,205 s = 2:13:25 PM. Past midnight wraps around.</div></div>' +
-      '<div class="row"><button class="btn sm ghost" data-resetbreaks>Reset breaks to defaults</button></div>';
+      '<div class="row"><button class="btn sm ghost" data-resetbreaks>Reset breaks to defaults</button></div>' +
+      '<h2>OFFLINE</h2><div class="panel small" id="offlineStatus">Checking…</div>';
+    if ("serviceWorker" in navigator && navigator.serviceWorker.controller) setText("offlineStatus", "✓ Saved on this phone. Works with no signal: Rundown, Time Math, Schedule and Breaks all run offline.");
+    else setText("offlineStatus", "Not saved for offline yet. Open the app once from your home screen with a connection, then it works with no signal.");
   }
 
   /* ---------------- ROUTER + EVENTS ---------------- */
@@ -384,7 +387,14 @@
 
   render();
 
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
+  // Offline indicator
+  function netPill() {
+    var el = document.getElementById("netPill"); if (!el) return;
+    el.style.display = navigator.onLine ? "none" : "";
+  }
+  window.addEventListener("online", netPill); window.addEventListener("offline", netPill); netPill();
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {}
   }
 })();

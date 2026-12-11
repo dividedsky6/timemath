@@ -16,6 +16,8 @@ Phone app for CW handoff timings and commercial time math. It's an installable w
 
 It opens full screen like a normal app and keeps working without signal.
 
+**Offline:** after you open it once from the home screen with a connection, it is saved on the phone. It then opens instantly from the saved copy, even with no signal or one weak bar, and an orange OFFLINE tag shows in the header. The Breaks tab confirms it under *Offline*. Updates download quietly in the background and appear the next time you open it.
+
 ## Updating
 
 Edit or re-upload files on GitHub. The app picks up the new version the next time you open it with a connection.
