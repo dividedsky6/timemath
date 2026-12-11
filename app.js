@@ -3,22 +3,14 @@
   "use strict";
   var KEY = "airTraffic.v1";
 
-  var SAMPLE = [
-    { date: "2026-12-12", start: "10:30 AM", end: "12:45 PM", title: "ACC MBB: Minnesota @ SMU", kind: "M" },
-    { date: "2026-12-12", start: "12:45 PM", end: "3:00 PM", title: "MW MBB: UNLV vs. Washington St.", kind: "M" },
-    { date: "2026-12-12", start: "4:00 PM", end: "7:00 PM", title: "WWE PLE: TLC 2026", kind: "O", confirmed: true },
-    { date: "2026-12-12", start: "7:00 PM", end: "9:05 PM", title: "Pac-12 MBB: Winthrop @ Utah St.", kind: "M" },
-    { date: "2026-12-12", start: "9:05 PM", end: "11:05 PM", title: "Jack Jones Classic: Murray St. vs. Santa Clara", kind: "M" },
-    { date: "2026-12-13", start: "9:00 AM", end: "11:00 AM", title: "ACC MBB: Western Carolina @ Virginia", kind: "M" },
-    { date: "2026-12-13", start: "11:00 AM", end: "1:00 PM", title: "ACC WBB: Miami @ Louisville", kind: "W" },
-    { date: "2026-12-13", start: "1:00 PM", end: "3:00 PM", title: "Pac-12 WBB: Oregon @ Oregon St.", kind: "W" }
-  ];
-
   function defaults() {
     return {
       settings: { entryZone: "PT", displayZone: "PT", menTerm: 95, womenTerm: 105, otherTerm: 0,
         appPretip: 90, pretipBreak: 180, tipAfter: 360, minBeforeTip: 60, minSegment: 30 },
-      games: SAMPLE.map(function (g, i) { return Object.assign({ id: "g" + i }, g); }),
+      v: 2,
+      games: [],          // games you add yourself (on this phone only)
+      overrides: {},      // your edits to master-schedule games, keyed by id
+      master: null,       // last downloaded schedule.json
       calc: { mode: "fwd", anchor: "", rows: [{ label: "Terminal", dur: "1:35" }] },
       quick: { t: "", op: "+", d: "", a: "", b: "" },
       tab: "rundown"
@@ -31,7 +23,14 @@
   state.settings = Object.assign({}, d0.settings, state.settings || {});
   state.calc = Object.assign({}, d0.calc, state.calc || {});
   state.quick = Object.assign({}, d0.quick, state.quick || {});
-  if (!Array.isArray(state.games)) state.games = d0.games;
+  if (!Array.isArray(state.games)) state.games = [];
+  if (state.v !== 2) {
+    // v1 kept a built-in sample (ids g0..g7); the master schedule replaces it
+    state.games = state.games.filter(function (g) { return !/^g\d+$/.test(g.id); });
+    state.v = 2;
+  }
+  if (!state.overrides || typeof state.overrides !== "object") state.overrides = {};
+  var weekOffset = 0; // 0 = this week; resets every launch
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -62,13 +61,80 @@
 
   var view = document.getElementById("view");
 
+  /* ---------------- MASTER SCHEDULE ---------------- */
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function masterGames() {
+    var m = state.master;
+    if (!m || !Array.isArray(m.games)) return [];
+    return m.games.map(function (g) {
+      var base = Object.assign({ zone: m.zone || "ET" }, g, { src: "master" });
+      var o = state.overrides[g.id];
+      if (o && o.hidden) return null;
+      return o ? Object.assign(base, o, { id: g.id, src: "master", edited: true }) : base;
+    }).filter(Boolean);
+  }
+  function allGames() {
+    return masterGames().concat(state.games.map(function (g) { return Object.assign({ zone: S().entryZone }, g, { src: "local" }); }));
+  }
+  function absStartOf(g) { var t = AT.parseTime(g.start); return t === null || !g.date ? null : AT.toAbs(g.date, t, g.zone || S().entryZone); }
+  function weekRange() { var st = AT.weekStart(nowAbs(), weekOffset); return [st, st + 7 * 86400]; }
+  function weekGames() {
+    var r = weekRange();
+    return allGames().filter(function (g) { var a = absStartOf(g); return a !== null && a >= r[0] && a < r[1]; });
+  }
+  // The stored object to edit: your own game, or a copy of a master game kept in overrides
+  function editable(id) {
+    var loc = state.games.find(function (x) { return x.id === id; });
+    if (loc) return loc;
+    var m = masterGames().find(function (x) { return x.id === id; });
+    if (!m) return null;
+    if (!state.overrides[id]) {
+      var c = clone(m); delete c.src; delete c.edited; delete c.id;
+      state.overrides[id] = c;
+    }
+    return state.overrides[id];
+  }
+  // Rewrite a game's date/start/end into another zone (so edits happen in your zone)
+  function toZone(g, z) {
+    var st = AT.parseTime(g.start), en = AT.parseTime(g.end);
+    if (st === null || !g.date) return;
+    var from = g.zone || S().entryZone; if (from === z) { g.zone = z; return; }
+    var a = AT.toAbs(g.date, st, from), b = en === null ? null : AT.toAbs(g.date, en, from);
+    if (b !== null && b <= a) b += 86400;
+    var da = AT.fromAbs(a, z);
+    g.date = da.dateKey; g.start = AT.fmtTime(da.secs, { short: true });
+    if (b !== null) g.end = AT.fmtTime(AT.fromAbs(b, z).secs, { short: true });
+    g.zone = z;
+  }
+  function loadMaster() {
+    try {
+      fetch("schedule.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !Array.isArray(j.games)) return;
+        var changed = JSON.stringify(j) !== JSON.stringify(state.master);
+        state.master = j;
+        // tidy: forget edits to games that ended more than two weeks ago
+        var cutoff = nowAbs() - 14 * 86400;
+        Object.keys(state.overrides).forEach(function (id) {
+          var g = j.games.find(function (x) { return x.id === id; });
+          var a = g ? AT.toAbs(g.date, AT.parseTime(g.start) || 0, j.zone || "ET") : null;
+          if (!g || a < cutoff) delete state.overrides[id];
+        });
+        save();
+        if (changed && (state.tab === "rundown" || state.tab === "games")) render();
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   /* ---------------- RUNDOWN ---------------- */
   if (!state.openCards || typeof state.openCards !== "object") state.openCards = {};
   var openCards = state.openCards;
   function renderRundown() {
     var s = S();
-    var items = AT.rundown(state.games, s);
-    if (!items.length) { view.innerHTML = '<div class="empty">No games yet.<br><br><button class="btn" data-go="games">Add the schedule</button></div>'; return; }
+    var wkAll = weekGames();
+    var streams = wkAll.filter(function (g) { return g.streaming; });
+    var items = AT.rundown(wkAll.filter(function (g) { return !g.streaming; }), s);
+    var wk = weekHeader();
+    if (!items.length) { view.innerHTML = wk + '<div class="empty">No CW games this week' + (state.master ? '' : ' yet. The schedule downloads the first time you open the app with a connection') + '.<br><br><button class="btn" data-go="games">Add a game</button></div>'; return; }
     var now = nowAbs();
     // Handoffs keyed by the INCOMING game, so each game's card holds its own options
     var into = {};
@@ -76,7 +142,7 @@
     var nextId = null;
     for (var i = 0; i < items.length; i++) { var gg = items[i].game; if (gg.absStart + s.tipAfter > now) { nextId = gg.id; break; } }
 
-    var h = '<div class="row" style="justify-content:space-between;margin:2px 2px 0">' +
+    var h = wk + '<div class="row" style="justify-content:space-between;margin:2px 2px 0">' +
       '<span class="small muted">Times in <b class="r">' + s.displayZone + '</b> · tap a game to unfold</span>' +
       '<span class="row"><button class="btn sm ghost" data-fold="open">Unfold all</button><button class="btn sm ghost" data-fold="close">Fold</button></span></div>';
     var lastDay = null;
@@ -87,13 +153,14 @@
       var open = openCards[key] !== undefined ? openCards[key] : isNext;
       var tipAbs = g.kind === "O" ? null : g.absStart + s.tipAfter;
       var head = '<div class="hd"><div class="title">' + tmShort(g.absStart) + ' · ' + esc(g.title) + (isNext ? '<span class="nextbadge">NEXT</span>' : '') +
-        '<div class="from">' + (inc ? 'after ' + esc(inc.from.title) + ' · ' + esc(AT.kindLabel(inc.from, s)) : 'Clean start · nothing ahead of it on the CW') + '</div></div>' +
+        '<div class="from">' + (inc ? 'after ' + esc(inc.from.title) + ' · ' + esc(AT.kindLabel(inc.from, s)) : 'Clean start · nothing ahead of it on the CW') + '</div>' +
+        (g.note ? '<div class="note">' + esc(g.note) + '</div>' : '') + '</div>' +
         (tipAbs !== null ? '<span class="tipbadge">TIP ' + tm(tipAbs) + '</span>' : '');
       // footer: how this game gets off the CW
       var foot = '<div class="foot"><span class="lab">Ends ' + tmShort(g.absEnd) + ' · off CW on time by </span><span class="t y">' + tm(it.offOnTime) + '</span>' +
         '<span class="lab"> (' + esc(AT.kindLabel(g, s)) + ')</span><div class="lab" style="margin-top:2px">' +
         (it.next ? '➜ Hands off to ' + esc(it.next.title) + ' · see its card'
-          : it.gapTo ? 'Next on CW: ' + esc(it.gapTo.title) + ' at ' + tmShort(it.gapTo.absStart) + ' (' + AT.fmtDur(it.gapTo.absStart - g.absEnd) + ' gap)'
+          : it.gapTo ? 'Next on CW: ' + esc(it.gapTo.title) + ' · ' + disp(it.gapTo.absStart).dayLabel + ' ' + tmShort(it.gapTo.absStart) + (it.gapTo.absStart - g.absEnd < 6 * 3600 ? ' (' + AT.fmtDur(it.gapTo.absStart - g.absEnd) + ' gap)' : '')
           : 'End of schedule') + '</div></div>';
 
       if (inc) {
@@ -121,7 +188,22 @@
         h += '<div class="card' + (isNext ? ' next' : '') + '"><div style="padding:12px 14px 0">' + head + '</div></div>' + foot + '</div>';
       }
     });
+    if (streams.length) {
+      h += '<div class="day">STREAMING ONLY · NOT ON CW</div>';
+      streams.forEach(function (g) {
+        h += '<div class="oncw"><span class="t">' + disp(g.absStart || absStartOf(g)).dayLabel + ' ' + tmShort(absStartOf(g)) + '</span><span>' + esc(g.title) + '</span></div>';
+      });
+    }
     view.innerHTML = h;
+  }
+  function weekHeader() {
+    var r = weekRange(), a = AT.fromAbs(r[0], "ET"), b = AT.fromAbs(r[1] - 1, "ET");
+    var lab = weekOffset === 0 ? "THIS WEEK" : weekOffset === 1 ? "NEXT WEEK" : weekOffset === -1 ? "LAST WEEK" : (weekOffset > 0 ? "+" : "") + weekOffset + " WEEKS";
+    return '<div class="week"><button class="btn sm" data-week="-1" aria-label="Previous week">‹</button>' +
+      '<div style="flex:1;text-align:center"><div class="t" style="font-size:13px;letter-spacing:.08em">' + lab + '</div>' +
+      '<div class="small muted">' + a.dayLabel + ' noon – ' + b.dayLabel + ' · flips Mon 12:00 PM ET</div></div>' +
+      '<button class="btn sm" data-week="1" aria-label="Next week">›</button></div>' +
+      (weekOffset !== 0 ? '<div style="text-align:center;margin:-2px 0 6px"><button class="btn sm ghost" data-week="0">Back to this week</button></div>' : '');
   }
   function shortName(t) { var x = String(t).split(":"); return (x.length > 1 ? x.slice(1).join(":") : t).trim(); }
   function q(lab, val, cls) { return '<div class="qcell"><div class="lab">' + lab + '</div><div class="t ' + cls + '">' + (val || "—") + '</div></div>'; }
@@ -214,15 +296,13 @@
   /* ---------------- SCHEDULE ---------------- */
   function sortedGames() {
     var z = S().entryZone;
-    return state.games.slice().sort(function (x, y) {
-      var a = AT.parseTime(x.start), b = AT.parseTime(y.start);
-      return AT.toAbs(x.date || "2000-01-01", a || 0, z) - AT.toAbs(y.date || "2000-01-01", b || 0, z);
-    });
+    return weekGames().map(function (g) { var c = clone(g); toZone(c, z); return c; })
+      .sort(function (x, y) { return absStartOf(x) - absStartOf(y); });
   }
   function renderGames() {
     var s = S();
-    var h = '<div class="row" style="justify-content:space-between;margin:4px 2px 4px">' +
-      '<span class="small muted">Enter times in <b class="r">' + s.entryZone + '</b> (change under Breaks)</span>' +
+    var h = weekHeader() + '<div class="row" style="justify-content:space-between;margin:4px 2px 4px">' +
+      '<span class="small muted">Times in <b class="r">' + s.entryZone + '</b> (change under Breaks)</span>' +
       '<button class="btn sm red" data-addgame>+ Add game</button></div>';
     var sg = sortedGames(), z = s.entryZone;
     function absOf(g, f) { var t = AT.parseTime(g[f]); return t === null || !g.date ? null : AT.toAbs(g.date, t, z); }
@@ -238,7 +318,9 @@
               (nx.date !== g.date ? ' on ' + esc(nx.date) : '') + '. They don\'t connect, so there are no handoff options. Make them match.</div>';
         }
       }
-      h += '<div class="panel game ' + esc(g.kind) + '" data-gid="' + g.id + '">' + warn +
+      var tag = (g.src === "local" ? '<span class="tag">ADDED BY YOU</span> ' : g.edited ? '<span class="tag">EDITED</span> ' : '') +
+        (g.streaming ? '<span class="tag">STREAMING ONLY</span> ' : '') + (g.note ? '<div class="note" style="margin:-4px 0 8px">' + esc(g.note) + '</div>' : '');
+      h += '<div class="panel game ' + esc(g.kind) + '" data-gid="' + g.id + '">' + warn + tag +
         '<input type="text" class="txt" data-g="title" value="' + esc(g.title) + '" placeholder="Game / program" style="margin-bottom:8px">' +
         '<div class="grid3"><div><label class="f">Date</label><input type="date" data-g="date" value="' + esc(g.date) + '" style="font-size:14px;padding:9px 6px"></div>' +
         '<div><label class="f">On air</label><input data-g="start" value="' + esc(g.start) + '"></div>' +
@@ -250,29 +332,32 @@
         '<div class="row" style="justify-content:space-between;margin-top:10px"><label class="cbx"><input type="checkbox" data-g="confirmed"' + (g.confirmed ? " checked" : "") + '> Confirmed off on time</label>' +
         '<button class="btn sm ghost" data-delgame>Delete</button></div></div>';
     });
-    h += '<div class="row" style="gap:8px;margin-top:6px"><button class="btn sm ghost" data-sample>Load Dec 12–13 sample</button><button class="btn sm ghost" data-clearall>Clear all games</button></div>' +
-      '<div class="hint">“Slide” moves this game\'s on-air and end time, and the end of the game right before it on the CW, so the handoff stays connected.</div>';
+    if (!sg.length) h += '<div class="empty">No games this week.</div>';
+    h += '<div class="row" style="gap:8px;margin-top:6px"><button class="btn sm ghost" data-undoweek>Undo my edits this week</button></div>' +
+      '<div class="hint">Games come from the master schedule. Your edits, slides and added games stay on this phone and sit on top of it. “Slide” moves this game\'s on-air and end time, and the end of the game right before it on the CW, so the handoff stays connected. Master schedule updated ' + esc((state.master && state.master.updated) || "—") + '.</div>';
     view.innerHTML = h;
   }
   function opt(v, l, cur) { return '<option value="' + v + '"' + (v === cur ? " selected" : "") + '>' + l + '</option>'; }
 
   function slideGame(id, delta) {
-    var z = S().entryZone, g = state.games.find(function (x) { return x.id === id; });
+    var z = S().entryZone, list = sortedGames();
+    var g = list.find(function (x) { return x.id === id; });
     if (!g) return;
     var st = AT.parseTime(g.start), en = AT.parseTime(g.end);
     if (st === null) return;
-    var abs = AT.toAbs(g.date, st, z);
-    state.games.forEach(function (p) {
-      if (p === g) return;
-      var ps = AT.parseTime(p.start), pe = AT.parseTime(p.end);
+    var abs = absStartOf(g);
+    list.forEach(function (p) {
+      if (p.id === g.id) return;
+      var ps = absStartOf(p), pe = AT.parseTime(p.end);
       if (ps === null || pe === null) return;
-      var pa = AT.toAbs(p.date, ps, z), pb = AT.toAbs(p.date, pe, z); if (pb <= pa) pb += 86400;
-      if (Math.abs(pb - abs) < 1) p.end = AT.fmtTime(pe + delta, { short: true });
+      var pb = AT.toAbs(p.date, pe, z); if (pb <= ps) pb += 86400;
+      if (Math.abs(pb - abs) < 1) { var e1 = editable(p.id); toZone(e1, z); e1.end = AT.fmtTime(pe + delta, { short: true }); }
     });
+    var e = editable(id); toZone(e, z);
     var ns = st + delta;
-    if (ns < 0) { g.date = shiftDate(g.date, -1); ns += 86400; } else if (ns >= 86400) { g.date = shiftDate(g.date, 1); ns -= 86400; }
-    g.start = AT.fmtTime(ns, { short: true });
-    if (en !== null) g.end = AT.fmtTime(en + delta, { short: true });
+    if (ns < 0) { e.date = shiftDate(g.date, -1); ns += 86400; } else if (ns >= 86400) { e.date = shiftDate(g.date, 1); ns -= 86400; }
+    e.start = AT.fmtTime(ns, { short: true });
+    if (en !== null) e.end = AT.fmtTime(en + delta, { short: true });
   }
   function shiftDate(d, n) { var p = d.split("-").map(Number); var x = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)); return x.toISOString().slice(0, 10); }
 
@@ -283,7 +368,7 @@
     var z = function (key) { return '<select data-z="' + key + '">' + ["ET", "CT", "MT", "PT"].map(function (x) { return opt(x, x, s[key]); }).join("") + '</select>'; };
     var hold = s.tipAfter - s.minBeforeTip - s.pretipBreak, join = s.appPretip + s.pretipBreak;
     view.innerHTML =
-      '<h2>TIME ZONES</h2><div class="panel grid2"><div><label class="f">Schedule entered in</label>' + z("entryZone") + '</div>' +
+      '<h2>TIME ZONES</h2><div class="panel grid2"><div><label class="f">Add / edit games in</label>' + z("entryZone") + '</div>' +
       '<div><label class="f">Show times in</label>' + z("displayZone") + '</div></div>' +
       '<h2>TERMINAL BREAKS</h2><div class="panel grid3">' + f("menTerm", "Men's") + f("womenTerm", "Women's") + f("otherTerm", "Other") + '</div>' +
       '<h2>PRETIP</h2><div class="panel grid2">' + f("appPretip", "Pretip segment") + f("pretipBreak", "Pretip break") +
@@ -322,6 +407,7 @@
     var t = e.target.closest("button,[data-go]"); if (!t) return;
     var ds = t.dataset, c = state.calc;
     if (ds.go) return go(ds.go);
+    if (ds.week !== undefined) { weekOffset = ds.week === "0" ? 0 : weekOffset + (+ds.week); return render(); }
     if (ds.fold) { document.querySelectorAll("details.card").forEach(function (d) { d.open = ds.fold === "open"; openCards[d.dataset.card] = d.open; }); save(); return; }
     if (ds.mode) { c.mode = ds.mode; save(); return renderCalc(); }
     if (ds.now) { c.anchor = AT.fmtTime(nowSecsDisplay()); save(); return renderCalc(); }
@@ -335,14 +421,31 @@
     if ("addgame" in ds) {
       var sg = sortedGames(), last = sg[sg.length - 1];
       var st = last ? AT.parseTime(last.end) : 12 * 3600;
-      state.games.push({ id: uid(), date: last ? last.date : new Date().toISOString().slice(0, 10), start: AT.fmtTime(st, { short: true }),
+      var dflt = AT.fromAbs(weekRange()[0] + 86400 * 4, S().entryZone).dateKey;
+      state.games.push({ id: uid(), zone: S().entryZone, date: last ? last.date : dflt, start: AT.fmtTime(st, { short: true }),
         end: AT.fmtTime(st + 7200, { short: true }), title: "", kind: "M" });
       save(); renderGames(); window.scrollTo(0, document.body.scrollHeight); return;
     }
     if (ds.slide && gid) { slideGame(gid, +ds.slide); save(); return renderGames(); }
-    if ("delgame" in ds && gid) { if (armed(t, "Tap to delete")) { state.games = state.games.filter(function (g) { return g.id !== gid; }); save(); renderGames(); } return; }
-    if ("sample" in ds) { if (armed(t, "Tap again to replace schedule")) { state.games = defaults().games; state.settings.entryZone = "PT"; save(); renderGames(); } return; }
-    if ("clearall" in ds) { if (armed(t, "Tap again to delete all")) { state.games = []; save(); renderGames(); } return; }
+    if ("delgame" in ds && gid) {
+      if (armed(t, "Tap to remove")) {
+        if (state.games.some(function (g) { return g.id === gid; })) state.games = state.games.filter(function (g) { return g.id !== gid; });
+        else state.overrides[gid] = { hidden: true };
+        save(); renderGames();
+      }
+      return;
+    }
+    if ("undoweek" in ds) {
+      if (armed(t, "Tap again to undo this week's edits")) {
+        var r = weekRange();
+        (state.master && state.master.games || []).forEach(function (g) {
+          var a = AT.toAbs(g.date, AT.parseTime(g.start) || 0, state.master.zone || "ET");
+          if (a >= r[0] && a < r[1]) delete state.overrides[g.id];
+        });
+        save(); renderGames();
+      }
+      return;
+    }
     if ("resetbreaks" in ds) { var z1 = state.settings.entryZone, z2 = state.settings.displayZone; state.settings = Object.assign(defaults().settings, { entryZone: z1, displayZone: z2 }); save(); return renderSettings(); }
   });
 
@@ -357,8 +460,9 @@
     var el = e.target;
     var card = el.closest("[data-gid]");
     if (card && el.dataset.g) {
-      var g = state.games.find(function (x) { return x.id === card.dataset.gid; }); if (!g) return;
+      var g = editable(card.dataset.gid); if (!g) return;
       var f = el.dataset.g;
+      if (f === "start" || f === "end" || f === "date") toZone(g, S().entryZone);
       if (f === "confirmed") g.confirmed = el.checked;
       else if (f === "start" || f === "end") {
         var p = AT.parseTime(el.value);
@@ -370,7 +474,7 @@
         g.term = el.value ? AT.fmtDur(d) : ""; el.value = g.term; el.classList.remove("bad");
       } else g[f] = el.value;
       save();
-      if (f === "kind") renderGames();
+      if (f === "kind" || f === "start" || f === "end" || f === "date") renderGames();
       return;
     }
     if (el.dataset.s) {
@@ -386,6 +490,10 @@
   tick(); setInterval(tick, 1000);
 
   render();
+  loadMaster();
+  // Roll over to the new week while the app is open (checks each minute)
+  var lastWeek = AT.weekStart(nowAbs(), 0);
+  setInterval(function () { var w = AT.weekStart(nowAbs(), 0); if (w !== lastWeek) { lastWeek = w; weekOffset = 0; loadMaster(); render(); } }, 60000);
 
   // Offline indicator
   function netPill() {

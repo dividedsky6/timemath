@@ -1,0 +1,3953 @@
+{
+ "zone": "ET",
+ "updated": "2026-12-11",
+ "source": "The CW 2026-27 Sports Broadcast Schedule (as of 12-7-26)",
+ "notes": "Times are Eastern. kind: M = men's, W = women's, O = other. The app shows one week at a time, Monday 12:00 PM ET to the next Monday 12:00 PM ET.",
+ "games": [
+  {
+   "id": "2026-01-03-clemson-pittsburgh",
+   "date": "2026-01-03",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: Clemson @ Pittsburgh",
+   "kind": "M"
+  },
+  {
+   "id": "2026-01-03-north-carolina-smu",
+   "date": "2026-01-03",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: North Carolina @ SMU",
+   "kind": "M"
+  },
+  {
+   "id": "2026-01-04-california-nc-state",
+   "date": "2026-01-04",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: California @ NC State",
+   "kind": "W"
+  },
+  {
+   "id": "2026-01-10-boston-college-louisville",
+   "date": "2026-01-10",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: Boston College @ Louisville",
+   "kind": "M"
+  },
+  {
+   "id": "2026-01-10-stanford-virginia",
+   "date": "2026-01-10",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: Stanford @ Virginia",
+   "kind": "M"
+  },
+  {
+   "id": "2026-01-11-pittsburgh-louisville",
+   "date": "2026-01-11",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: Pittsburgh @ Louisville",
+   "kind": "W"
+  },
+  {
+   "id": "2026-01-17-georgia-tech-nc-state",
+   "date": "2026-01-17",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: Georgia Tech @ NC State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-01-17-miami-clemson",
+   "date": "2026-01-17",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: Miami @ Clemson",
+   "kind": "M"
+  },
+  {
+   "id": "2026-01-18-north-carolina-florida-state",
+   "date": "2026-01-18",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: North Carolina @ Florida State",
+   "kind": "W"
+  },
+  {
+   "id": "2026-01-24-wake-forest-duke",
+   "date": "2026-01-24",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: Wake Forest @ Duke",
+   "kind": "M"
+  },
+  {
+   "id": "2026-01-24-virginia-tech-louisville",
+   "date": "2026-01-24",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: Virginia Tech @ Louisville",
+   "kind": "M"
+  },
+  {
+   "id": "2026-01-31-virginia-boston-college",
+   "date": "2026-01-31",
+   "start": "1:30 PM",
+   "end": "3:30 PM",
+   "title": "ACC MBB: Virginia @ Boston College",
+   "kind": "M"
+  },
+  {
+   "id": "2026-01-31-notre-dame-syracuse",
+   "date": "2026-01-31",
+   "start": "6:00 PM",
+   "end": "8:00 PM",
+   "title": "ACC MBB: Notre Dame @ Syracuse",
+   "kind": "M"
+  },
+  {
+   "id": "2026-02-01-louisville-california",
+   "date": "2026-02-01",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: Louisville @ California",
+   "kind": "W"
+  },
+  {
+   "id": "2026-02-01-notre-dame-stanford",
+   "date": "2026-02-01",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "ACC WBB: Notre Dame @ Stanford",
+   "kind": "W"
+  },
+  {
+   "id": "2026-02-07-virginia-tech-nc-state",
+   "date": "2026-02-07",
+   "start": "12:00 PM",
+   "end": "2:00 PM",
+   "title": "ACC MBB: Virginia Tech @ NC State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-02-07-smu-pittsburgh",
+   "date": "2026-02-07",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC MBB: SMU @ Pittsburgh",
+   "kind": "M"
+  },
+  {
+   "id": "2026-02-07-florida-state-notre-dame",
+   "date": "2026-02-07",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "ACC MBB: Florida State @ Notre Dame",
+   "kind": "M"
+  },
+  {
+   "id": "2026-02-08-louisville-syracuse",
+   "date": "2026-02-08",
+   "start": "12:00 PM",
+   "end": "2:00 PM",
+   "title": "ACC WBB: Louisville @ Syracuse",
+   "kind": "W"
+  },
+  {
+   "id": "2026-02-08-smu-duke",
+   "date": "2026-02-08",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: SMU @ Duke",
+   "kind": "W"
+  },
+  {
+   "id": "2026-02-14-georgia-tech-notre-dame",
+   "date": "2026-02-14",
+   "start": "12:00 PM",
+   "end": "2:00 PM",
+   "title": "ACC MBB: Georgia Tech @ Notre Dame",
+   "kind": "M"
+  },
+  {
+   "id": "2026-02-14-smu-syracuse",
+   "date": "2026-02-14",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC MBB: SMU @ Syracuse",
+   "kind": "M"
+  },
+  {
+   "id": "2026-02-14-nascar-countdown-live",
+   "date": "2026-02-14",
+   "start": "4:00 PM",
+   "end": "5:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-02-14-daytona-international-speedway",
+   "date": "2026-02-14",
+   "start": "5:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Daytona International Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-02-15-virginia-stanford",
+   "date": "2026-02-15",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: Virginia @ Stanford",
+   "kind": "W"
+  },
+  {
+   "id": "2026-02-21-florida-state-clemson",
+   "date": "2026-02-21",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: Florida State @ Clemson",
+   "kind": "M"
+  },
+  {
+   "id": "2026-02-21-georgia-tech-louisville",
+   "date": "2026-02-21",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: Georgia Tech @ Louisville",
+   "kind": "M"
+  },
+  {
+   "id": "2026-02-21-nascar-countdown-live",
+   "date": "2026-02-21",
+   "start": "4:30 PM",
+   "end": "5:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-02-21-echopark-speedway-atlanta",
+   "date": "2026-02-21",
+   "start": "5:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: EchoPark Speedway Atlanta",
+   "kind": "O"
+  },
+  {
+   "id": "2026-02-22-virginia-louisville",
+   "date": "2026-02-22",
+   "start": "12:00 PM",
+   "end": "2:00 PM",
+   "title": "ACC WBB: Virginia @ Louisville",
+   "kind": "W"
+  },
+  {
+   "id": "2026-02-22-syracuse-nc-state",
+   "date": "2026-02-22",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: Syracuse @ NC State",
+   "kind": "W"
+  },
+  {
+   "id": "2026-02-22-pba-players-championship",
+   "date": "2026-02-22",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA BOWLING: PBA Players Championship",
+   "kind": "O"
+  },
+  {
+   "id": "2026-02-28-nc-state-notre-dame",
+   "date": "2026-02-28",
+   "start": "12:00 PM",
+   "end": "2:30 PM",
+   "title": "ACC MBB: NC State @ Notre Dame",
+   "kind": "M"
+  },
+  {
+   "id": "2026-02-28-nascar-countdown-live",
+   "date": "2026-02-28",
+   "start": "2:30 PM",
+   "end": "3:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-02-28-circuit-of-the-americas-austin",
+   "date": "2026-02-28",
+   "start": "3:00 PM",
+   "end": "5:45 PM",
+   "title": "NASCAR: Circuit of the Americas (Austin)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-02-28-syracuse-wake-forest",
+   "date": "2026-02-28",
+   "start": "5:45 PM",
+   "end": "8:00 PM",
+   "title": "ACC MBB: Syracuse @ Wake Forest",
+   "kind": "M"
+  },
+  {
+   "id": "2026-03-01-clemson-stanford",
+   "date": "2026-03-01",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: Clemson @ Stanford",
+   "kind": "W"
+  },
+  {
+   "id": "2026-03-01-pba-pete-weber-missouri-classic",
+   "date": "2026-03-01",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA BOWLING: PBA Pete Weber Missouri Classic",
+   "kind": "O"
+  },
+  {
+   "id": "2026-03-01-the-mgm-tennis-slam",
+   "date": "2026-03-01",
+   "start": "7:00 PM",
+   "end": "10:00 PM",
+   "title": "Tennis: The MGM Tennis Slam",
+   "kind": "O",
+   "note": "LA Preempt 7-10p ET"
+  },
+  {
+   "id": "2026-03-07-virginia-tech-virginia",
+   "date": "2026-03-07",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: Virginia Tech @ Virginia",
+   "kind": "M"
+  },
+  {
+   "id": "2026-03-07-stanford-nc-state",
+   "date": "2026-03-07",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: Stanford @ NC State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-03-07-pittsburgh-syracuse",
+   "date": "2026-03-07",
+   "start": "4:30 PM",
+   "end": "6:30 PM",
+   "title": "ACC MBB: Pittsburgh @ Syracuse",
+   "kind": "M"
+  },
+  {
+   "id": "2026-03-07-nascar-countdown-live",
+   "date": "2026-03-07",
+   "start": "6:30 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-03-07-phoenix-raceway",
+   "date": "2026-03-07",
+   "start": "7:30 PM",
+   "end": "10:30 PM",
+   "title": "NASCAR: Phoenix Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-03-08-u-s-open",
+   "date": "2026-03-08",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA BOWLING: U.S. Open",
+   "kind": "O"
+  },
+  {
+   "id": "2026-03-14-nascar-countdown-live",
+   "date": "2026-03-14",
+   "start": "5:00 PM",
+   "end": "5:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-03-14-las-vegas-motor-speedway",
+   "date": "2026-03-14",
+   "start": "5:30 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Las Vegas Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-03-15-pba-illinois-classic",
+   "date": "2026-03-15",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA BOWLING: PBA Illinois Classic",
+   "kind": "O",
+   "note": "LA Preempt 4-6 ET"
+  },
+  {
+   "id": "2026-03-21-nascar-countdown-live",
+   "date": "2026-03-21",
+   "start": "4:30 PM",
+   "end": "5:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-03-21-darlington-raceway",
+   "date": "2026-03-21",
+   "start": "5:30 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Darlington Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-03-22-pba-indiana-classic",
+   "date": "2026-03-22",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA BOWLING: PBA Indiana Classic",
+   "kind": "O"
+  },
+  {
+   "id": "2026-03-28-nascar-countdown-live",
+   "date": "2026-03-28",
+   "start": "2:30 PM",
+   "end": "3:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-03-28-martinsville-speedway",
+   "date": "2026-03-28",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "NASCAR: Martinsville Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-03-29-usbc-masters",
+   "date": "2026-03-29",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA BOWLING: USBC Masters",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-04-nascar-countdown-live",
+   "date": "2026-04-04",
+   "start": "1:30 PM",
+   "end": "2:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-04-rockingham-speedway",
+   "date": "2026-04-04",
+   "start": "2:30 PM",
+   "end": "6:00 PM",
+   "title": "NASCAR: Rockingham Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-05-pba-ohio-classic",
+   "date": "2026-04-05",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA BOWLING: PBA Ohio Classic",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-11-nascar-countdown-live",
+   "date": "2026-04-11",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-11-bristol-motor-speedway",
+   "date": "2026-04-11",
+   "start": "7:30 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: Bristol Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-12-pba-new-york-classic",
+   "date": "2026-04-12",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "title": "PBA BOWLING: PBA New York Classic",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-18-nascar-countdown-live",
+   "date": "2026-04-18",
+   "start": "6:30 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-18-kansas-speedway",
+   "date": "2026-04-18",
+   "start": "7:00 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: Kansas Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-19-pba-roth-holman-doubles-championship",
+   "date": "2026-04-19",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA BOWLING: PBA Roth/Holman Doubles Championship",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-25-nascar-countdown-live",
+   "date": "2026-04-25",
+   "start": "3:00 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-25-talladega-superspeedway",
+   "date": "2026-04-25",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Talladega Superspeedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-04-26-pba-tournament-of-champions",
+   "date": "2026-04-26",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA BOWLING: PBA Tournament of Champions",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-02-nascar-countdown-live",
+   "date": "2026-05-02",
+   "start": "2:30 PM",
+   "end": "3:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-02-texas-motor-speedway",
+   "date": "2026-05-02",
+   "start": "3:30 PM",
+   "end": "6:30 PM",
+   "title": "NASCAR: Texas Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-09-nascar-countdown-live",
+   "date": "2026-05-09",
+   "start": "3:30 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-09-watkins-glen-international",
+   "date": "2026-05-09",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Watkins Glen International",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-10-savannah-bananas-vs-party-animals-atlant",
+   "date": "2026-05-10",
+   "start": "2:30 PM",
+   "end": "5:00 PM",
+   "title": "Banana Ball World Tour: Savannah Bananas vs. Party Animals (Atlanta, GA)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-16-nascar-countdown-live",
+   "date": "2026-05-16",
+   "start": "3:30 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-16-dover-motor-speedway",
+   "date": "2026-05-16",
+   "start": "4:00 PM",
+   "end": "6:30 PM",
+   "title": "NASCAR: Dover Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-16-savannah-bananas-vs-loco-beach-coconuts-",
+   "date": "2026-05-16",
+   "start": "6:30 PM",
+   "end": "9:00 PM",
+   "title": "Banana Ball World Tour: Savannah Bananas vs. Loco Beach Coconuts (Savannah, GA)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-23-nascar-countdown-live",
+   "date": "2026-05-23",
+   "start": "4:00 PM",
+   "end": "5:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-23-charlotte-motor-speedway",
+   "date": "2026-05-23",
+   "start": "5:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Charlotte Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-30-opening-weekend-belmar-nj",
+   "date": "2026-05-30",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "title": "AVP Volleyball League: Opening Weekend: Belmar, NJ",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-30-nascar-countdown-live",
+   "date": "2026-05-30",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-30-nashville-superspeedway",
+   "date": "2026-05-30",
+   "start": "7:30 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: Nashville Superspeedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-05-31-savannah-bananas-vs-indianapolis-clowns-",
+   "date": "2026-05-31",
+   "start": "3:30 PM",
+   "end": "6:30 PM",
+   "title": "Banana Ball World Tour: Savannah Bananas vs. Indianapolis Clowns (Kansas City, MO)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-06-week-2-aspen-co",
+   "date": "2026-06-06",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "AVP Volleyball League: Week 2: Aspen, CO",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-06-party-animals-vs-loco-beach-coconuts-mil",
+   "date": "2026-06-06",
+   "start": "7:30 PM",
+   "end": "10:30 PM",
+   "title": "Banana Ball World Tour: Party Animals vs. Loco Beach Coconuts (Milwaukee, WI)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-07-party-animals-vs-loco-beach-coconuts-mil",
+   "date": "2026-06-07",
+   "start": "3:30 PM",
+   "end": "6:30 PM",
+   "title": "Banana Ball World Tour: Party Animals vs. Loco Beach Coconuts (Milwaukee, WI)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-13-nascar-countdown-live",
+   "date": "2026-06-13",
+   "start": "3:30 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-13-pocono-raceway",
+   "date": "2026-06-13",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Pocono Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-13-week-3-miami-fl",
+   "date": "2026-06-13",
+   "start": "7:00 PM",
+   "end": "9:00 PM",
+   "title": "AVP Volleyball League: Week 3: Miami, FL",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-19-week-4-las-vegas-nv",
+   "date": "2026-06-19",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "AVP Volleyball League: Week 4: Las Vegas, NV",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-20-san-diego-qualifying",
+   "date": "2026-06-20",
+   "start": "1:00 PM",
+   "end": "2:00 PM",
+   "title": "NASCAR: San Diego Qualifying",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-20-nascar-countdown-live",
+   "date": "2026-06-20",
+   "start": "4:00 PM",
+   "end": "5:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-20-naval-base-coronado-san-diego",
+   "date": "2026-06-20",
+   "start": "5:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Naval Base Coronado (San Diego)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-20-party-animals-vs-texas-tailgaters-nashvi",
+   "date": "2026-06-20",
+   "start": "8:00 PM",
+   "end": "11:00 PM",
+   "title": "Banana Ball World Tour: Party Animals vs. Texas Tailgaters (Nashville, TN)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-27-nascar-countdown-live",
+   "date": "2026-06-27",
+   "start": "4:30 PM",
+   "end": "5:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-27-sonoma-raceway",
+   "date": "2026-06-27",
+   "start": "5:30 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Sonoma Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-06-28-the-great-american-bash-2026",
+   "date": "2026-06-28",
+   "start": "7:00 PM",
+   "end": "10:00 PM",
+   "title": "WWE PLE: The Great American Bash 2026",
+   "kind": "O"
+  },
+  {
+   "id": "2026-07-04-nascar-countdown-live",
+   "date": "2026-07-04",
+   "start": "4:30 PM",
+   "end": "5:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-07-04-chicagoland-speedway",
+   "date": "2026-07-04",
+   "start": "5:30 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Chicagoland Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-07-11-week-5-los-angeles-ca",
+   "date": "2026-07-11",
+   "start": "4:30 PM",
+   "end": "6:30 PM",
+   "title": "AVP Volleyball League: Week 5: Los Angeles, CA",
+   "kind": "O"
+  },
+  {
+   "id": "2026-07-11-nascar-countdown-live",
+   "date": "2026-07-11",
+   "start": "6:30 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-07-11-echopark-speedway-atlanta",
+   "date": "2026-07-11",
+   "start": "7:00 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: EchoPark Speedway (Atlanta)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-07-11-fort-collins-co",
+   "date": "2026-07-11",
+   "start": "10:00 PM",
+   "end": "12:30 AM",
+   "title": "PBR Team Series: Fort Collins, CO",
+   "kind": "O"
+  },
+  {
+   "id": "2026-07-12-fort-collins-co",
+   "date": "2026-07-12",
+   "start": "4:00 PM",
+   "end": "6:30 PM",
+   "title": "PBR Team Series: Fort Collins, CO",
+   "kind": "O",
+   "note": "NY Preempt 4-4:30 ET"
+  },
+  {
+   "id": "2026-07-18-week-6-central-park-ny",
+   "date": "2026-07-18",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "AVP Volleyball League: Week 6: Central Park, NY",
+   "kind": "O"
+  },
+  {
+   "id": "2026-07-25-indianapolis-qualifying",
+   "date": "2026-07-25",
+   "start": "12:00 PM",
+   "end": "1:00 PM",
+   "title": "NASCAR: Indianapolis Qualifying",
+   "kind": "O"
+  },
+  {
+   "id": "2026-07-25-week-7-east-hampton-ny",
+   "date": "2026-07-25",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "title": "AVP Volleyball League: Week 7: East Hampton, NY",
+   "kind": "O"
+  },
+  {
+   "id": "2026-07-25-nascar-countdown-live",
+   "date": "2026-07-25",
+   "start": "3:00 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-07-25-indianapolis-motor-speedway",
+   "date": "2026-07-25",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Indianapolis Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-01-oklahoma-city-ok",
+   "date": "2026-08-01",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "PBR Team Series: Oklahoma City, OK",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-02-oklahoma-city-ok",
+   "date": "2026-08-02",
+   "start": "3:00 PM",
+   "end": "5:30 PM",
+   "title": "PBR Team Series: Oklahoma City, OK",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-08-iowa-qualifying",
+   "date": "2026-08-08",
+   "start": "12:30 PM",
+   "end": "1:30 PM",
+   "title": "NASCAR: Iowa Qualifying",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-08-nascar-countdown-live",
+   "date": "2026-08-08",
+   "start": "4:30 PM",
+   "end": "5:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-08-iowa-speedway",
+   "date": "2026-08-08",
+   "start": "5:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Iowa Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-08-week-8-dallas-tx",
+   "date": "2026-08-08",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "AVP Volleyball League: Week 8: Dallas, TX",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-08-sunrise-fl",
+   "date": "2026-08-08",
+   "start": "10:00 PM",
+   "end": "12:30 AM",
+   "title": "PBR Team Series: Sunrise, FL",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-09-sunrise-fl",
+   "date": "2026-08-09",
+   "start": "2:00 PM",
+   "end": "4:30 PM",
+   "title": "PBR Team Series: Sunrise, FL",
+   "kind": "O",
+   "note": "NY Preempt 2-4:30 ET"
+  },
+  {
+   "id": "2026-08-15-nashville-tn",
+   "date": "2026-08-15",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "PBR Team Series: Nashville, TN",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-16-nashville-tn",
+   "date": "2026-08-16",
+   "start": "1:30 PM",
+   "end": "4:00 PM",
+   "title": "PBR Team Series: Nashville, TN",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-16-manhattan-beach-open-finals",
+   "date": "2026-08-16",
+   "start": "4:00 PM",
+   "end": "6:30 PM",
+   "title": "AVP Volleyball: Manhattan Beach Open Finals",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-22-austin-tx",
+   "date": "2026-08-22",
+   "start": "7:30 PM",
+   "end": "10:00 PM",
+   "title": "PBR Team Series: Austin, TX",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-23-austin-tx",
+   "date": "2026-08-23",
+   "start": "3:00 PM",
+   "end": "5:30 PM",
+   "title": "PBR Team Series: Austin, TX",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-28-nascar-countdown-live",
+   "date": "2026-08-28",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-28-daytona-international-speedway",
+   "date": "2026-08-28",
+   "start": "7:30 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: Daytona International Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-29-cw-college-football-countdown",
+   "date": "2026-08-29",
+   "start": "6:30 PM",
+   "end": "7:00 PM",
+   "title": "CW College Football Countdown",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-29-new-mexico-state-florida-state",
+   "date": "2026-08-29",
+   "start": "7:00 PM",
+   "end": "10:30 PM",
+   "title": "ACC Football: New Mexico State @ Florida State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-08-30-heatwave-2026",
+   "date": "2026-08-30",
+   "start": "3:00 PM",
+   "end": "6:00 PM",
+   "title": "WWE PLE: Heatwave 2026",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-05-cw-college-football-countdown",
+   "date": "2026-09-05",
+   "start": "12:00 PM",
+   "end": "12:30 PM",
+   "title": "CW College Football Countdown",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-05-miami-oh-pittsburgh",
+   "date": "2026-09-05",
+   "start": "12:30 PM",
+   "end": "4:00 PM",
+   "title": "ACC Football: Miami (OH) @ Pittsburgh",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-05-nascar-countdown-live",
+   "date": "2026-09-05",
+   "start": "6:30 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-05-darlington-raceway",
+   "date": "2026-09-05",
+   "start": "7:30 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: Darlington Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-05-unlv-hawai-i",
+   "date": "2026-09-05",
+   "start": "10:00 PM",
+   "end": "1:30 AM",
+   "title": "MW Football: UNLV @ Hawai‘i",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-06-championship-final-chicago-il",
+   "date": "2026-09-06",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "AVP Volleyball League: Championship Final: Chicago, IL",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-06-ridgedale-mo",
+   "date": "2026-09-06",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBR Team Series: Ridgedale, MO",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-12-old-dominion-virginia-tech",
+   "date": "2026-09-12",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "ACC Football: Old Dominion @ Virginia Tech",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-12-utsa-texas-state",
+   "date": "2026-09-12",
+   "start": "3:30 PM",
+   "end": "7:00 PM",
+   "title": "Pac-12 Football: UTSA @ Texas State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-12-nascar-countdown-live",
+   "date": "2026-09-12",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-12-world-wide-technology-raceway-st-louis",
+   "date": "2026-09-12",
+   "start": "7:30 PM",
+   "end": "10:30 PM",
+   "title": "NASCAR: World Wide Technology Raceway (St. Louis)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-12-montana-state-nevada",
+   "date": "2026-09-12",
+   "start": "10:30 PM",
+   "end": "2:00 AM",
+   "title": "MW Football: Montana State @ Nevada",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-13-anaheim-ca",
+   "date": "2026-09-13",
+   "start": "4:30 PM",
+   "end": "7:00 PM",
+   "title": "PBR Team Series: Anaheim, CA",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-18-nascar-countdown-live",
+   "date": "2026-09-18",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-18-bristol-motor-speedway",
+   "date": "2026-09-18",
+   "start": "7:30 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: Bristol Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-19-cw-college-football-countdown",
+   "date": "2026-09-19",
+   "start": "3:30 PM",
+   "end": "4:00 PM",
+   "title": "CW College Football Countdown",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-19-stanford-duke",
+   "date": "2026-09-19",
+   "start": "4:00 PM",
+   "end": "7:30 PM",
+   "title": "ACC Football: Stanford @ Duke",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-19-greensboro-nc",
+   "date": "2026-09-19",
+   "start": "7:30 PM",
+   "end": "10:00 PM",
+   "title": "PBR Team Series: Greensboro, NC",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-19-james-madison-san-diego-state",
+   "date": "2026-09-19",
+   "start": "10:00 PM",
+   "end": "1:30 AM",
+   "title": "Pac-12 Football: James Madison @ San Diego State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-20-greensboro-nc",
+   "date": "2026-09-20",
+   "start": "12:30 PM",
+   "end": "3:00 PM",
+   "title": "PBR Team Series: Greensboro, NC",
+   "kind": "O",
+   "note": "NY Preempt 12:30-3 ET; Not Coast-to-Coast - Taped to PT (12:30p-3p)"
+  },
+  {
+   "id": "2026-09-26-cw-college-football-countdown",
+   "date": "2026-09-26",
+   "start": "2:30 PM",
+   "end": "3:00 PM",
+   "title": "CW College Football Countdown",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-26-hawai-i-wyoming",
+   "date": "2026-09-26",
+   "start": "3:00 PM",
+   "end": "6:30 PM",
+   "title": "MW Football: Hawai‘i @ Wyoming",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-26-central-michigan-miami",
+   "date": "2026-09-26",
+   "start": "6:30 PM",
+   "end": "10:00 PM",
+   "title": "ACC Football: Central Michigan @ Miami",
+   "kind": "O"
+  },
+  {
+   "id": "2026-09-26-rice-fresno-state",
+   "date": "2026-09-26",
+   "start": "10:00 PM",
+   "end": "1:30 AM",
+   "title": "Pac-12 Football: Rice @ Fresno State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-03-boston-college-smu",
+   "date": "2026-10-03",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "ACC Football: Boston College @ SMU",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-03-wyoming-north-dakota-state-university",
+   "date": "2026-10-03",
+   "start": "3:30 PM",
+   "end": "7:00 PM",
+   "title": "MW Football: Wyoming @ North Dakota State University",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-03-nascar-countdown-live",
+   "date": "2026-10-03",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-03-las-vegas-motor-speedway",
+   "date": "2026-10-03",
+   "start": "7:30 PM",
+   "end": "10:30 PM",
+   "title": "NASCAR: Las Vegas Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-03-texas-state-san-diego-state",
+   "date": "2026-10-03",
+   "start": "10:30 PM",
+   "end": "2:00 AM",
+   "title": "Pac-12 Football: Texas State @ San Diego State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-04-ft-worth-tx",
+   "date": "2026-10-04",
+   "start": "3:00 PM",
+   "end": "5:30 PM",
+   "title": "PBR Team Series: Ft Worth, TX",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-09-washington-state-utah-state",
+   "date": "2026-10-09",
+   "start": "9:00 PM",
+   "end": "12:30 AM",
+   "title": "Pac-12 Football: Washington State @ Utah State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-10-wake-forest-nc-state",
+   "date": "2026-10-10",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "ACC Football: Wake Forest @ NC State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-10-nascar-countdown-live",
+   "date": "2026-10-10",
+   "start": "3:30 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-10-sports-fill",
+   "date": "2026-10-10",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "Sports Fill",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-10-north-dakota-state-university-unlv",
+   "date": "2026-10-10",
+   "start": "7:00 PM",
+   "end": "10:30 PM",
+   "title": "MW Football: North Dakota State University @ UNLV",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-10-boise-state-fresno-state",
+   "date": "2026-10-10",
+   "start": "10:30 PM",
+   "end": "2:00 AM",
+   "title": "Pac-12 Football: Boise State @ Fresno State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-11-glendale-az",
+   "date": "2026-10-11",
+   "start": "12:30 PM",
+   "end": "3:00 PM",
+   "title": "PBR Team Series: Glendale, AZ*",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-11-charlotte-motor-speedway",
+   "date": "2026-10-11",
+   "start": "8:00 PM",
+   "end": "11:00 PM",
+   "title": "NASCAR: Charlotte Motor Speedway",
+   "kind": "O",
+   "note": "*Not Coast-to-Coast - Taped to ET and PT (12:30p-3p both)"
+  },
+  {
+   "id": "2026-10-17-virginia-smu",
+   "date": "2026-10-17",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "ACC Football: Virginia @ SMU",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-17-northern-illinois-university-wyoming",
+   "date": "2026-10-17",
+   "start": "3:30 PM",
+   "end": "7:00 PM",
+   "title": "MW Football: Northern Illinois University @ Wyoming",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-17-nascar-countdown-live",
+   "date": "2026-10-17",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-17-phoenix-raceway",
+   "date": "2026-10-17",
+   "start": "7:30 PM",
+   "end": "10:30 PM",
+   "title": "NASCAR: Phoenix Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-17-belmont-ny",
+   "date": "2026-10-17",
+   "start": "10:30 PM",
+   "end": "1:00 AM",
+   "title": "PBR Team Series: Belmont, NY",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-18-belmont-ny",
+   "date": "2026-10-18",
+   "start": "2:00 PM",
+   "end": "4:30 PM",
+   "title": "PBR Team Series: Belmont, NY",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-23-air-force-wyoming",
+   "date": "2026-10-23",
+   "start": "9:00 PM",
+   "end": "12:30 AM",
+   "title": "MW Football: Air Force @ Wyoming",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-24-california-smu",
+   "date": "2026-10-24",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "ACC Football: California @ SMU",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-24-talladega-superspeedway",
+   "date": "2026-10-24",
+   "start": "3:30 PM",
+   "end": "6:30 PM",
+   "title": "NASCAR: Talladega Superspeedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-24-san-diego-state-colorado-state",
+   "date": "2026-10-24",
+   "start": "6:30 PM",
+   "end": "10:00 PM",
+   "title": "Pac-12 Football: San Diego State @ Colorado State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-24-north-dakota-state-university-new-mexico",
+   "date": "2026-10-24",
+   "start": "10:00 PM",
+   "end": "1:30 AM",
+   "title": "MW Football: North Dakota State University @ New Mexico",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-25-kansas-city-mo",
+   "date": "2026-10-25",
+   "start": "3:00 PM",
+   "end": "5:30 PM",
+   "title": "PBR Team Series: Kansas City, MO",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-31-boston-college-duke",
+   "date": "2026-10-31",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "ACC Football: Boston College @ Duke",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-31-nascar-countdown-live",
+   "date": "2026-10-31",
+   "start": "3:30 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-31-martinsville-speedway",
+   "date": "2026-10-31",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Martinsville Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-31-halloween-havoc-2026",
+   "date": "2026-10-31",
+   "start": "7:00 PM",
+   "end": "10:00 PM",
+   "title": "WWE PLE: Halloween Havoc 2026",
+   "kind": "O"
+  },
+  {
+   "id": "2026-10-31-texas-state-boise-state",
+   "date": "2026-10-31",
+   "start": "10:00 PM",
+   "end": "1:30 AM",
+   "title": "Pac-12 Football: Texas State @ Boise State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-07-cw-college-football-countdown",
+   "date": "2026-11-07",
+   "start": "12:00 PM",
+   "end": "12:30 PM",
+   "title": "CW College Football Countdown",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-07-duke-nc-state",
+   "date": "2026-11-07",
+   "start": "12:30 PM",
+   "end": "4:00 PM",
+   "title": "ACC Football: Duke @ NC State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-07-nascar-countdown-live",
+   "date": "2026-11-07",
+   "start": "4:00 PM",
+   "end": "5:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-07-homestead-miami-speedway-championship",
+   "date": "2026-11-07",
+   "start": "5:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Homestead-Miami Speedway (Championship)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-07-new-mexico-state-gonzaga-streaming",
+   "date": "2026-11-07",
+   "start": "5:00 PM",
+   "end": "7:00 PM",
+   "title": "Pac-12 MBB: New Mexico State @ Gonzaga",
+   "kind": "M",
+   "streaming": true
+  },
+  {
+   "id": "2026-11-07-las-vegas-nv-championship",
+   "date": "2026-11-07",
+   "start": "8:00 PM",
+   "end": "10:30 PM",
+   "title": "PBR Team Series: Las Vegas, NV (Championship)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-07-texas-state-oregon-state",
+   "date": "2026-11-07",
+   "start": "10:30 PM",
+   "end": "2:00 AM",
+   "title": "Pac-12 Football: Texas State @ Oregon State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-08-las-vegas-nv-championship",
+   "date": "2026-11-08",
+   "start": "5:30 PM",
+   "end": "8:30 PM",
+   "title": "PBR Team Series: Las Vegas, NV (Championship)",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-08-caesar-s-lake-tahoe-tipoff-classic-houst",
+   "date": "2026-11-08",
+   "start": "8:30 PM",
+   "end": "11:00 PM",
+   "title": "MBB: Caesar's Lake Tahoe Tipoff Classic: Houston vs. California",
+   "kind": "M"
+  },
+  {
+   "id": "2026-11-08-caesar-s-lake-tahoe-tipoff-classic-usc-v",
+   "date": "2026-11-08",
+   "start": "11:00 PM",
+   "end": "1:00 AM",
+   "title": "MBB: Caesar's Lake Tahoe Tipoff Classic: USC vs. Wichita State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-11-13-siu-edwardsville-duke",
+   "date": "2026-11-13",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "ACC MBB: SIU-Edwardsville @ Duke",
+   "kind": "M"
+  },
+  {
+   "id": "2026-11-13-gonzaga-grand-canyon-streaming",
+   "date": "2026-11-13",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "MW WBB: Gonzaga @ Grand Canyon",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2026-11-13-uc-san-diego-utah-state",
+   "date": "2026-11-13",
+   "start": "10:00 PM",
+   "end": "12:00 AM",
+   "title": "Pac-12 MBB: UC San Diego @ Utah State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-11-14-college-football-countdown",
+   "date": "2026-11-14",
+   "start": "12:00 PM",
+   "end": "12:30 PM",
+   "title": "College Football Countdown",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-14-georgia-tech-clemson",
+   "date": "2026-11-14",
+   "start": "12:30 PM",
+   "end": "4:00 PM",
+   "title": "ACC Football: Georgia Tech @ Clemson",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-14-fresno-state-texas-state",
+   "date": "2026-11-14",
+   "start": "4:00 PM",
+   "end": "7:30 PM",
+   "title": "Pac-12 Football: Fresno State @ Texas State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-14-unlv-new-mexico",
+   "date": "2026-11-14",
+   "start": "7:30 PM",
+   "end": "11:00 PM",
+   "title": "MW Football: UNLV @ New Mexico",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-14-north-dakota-state-university-hawai-i",
+   "date": "2026-11-14",
+   "start": "11:00 PM",
+   "end": "2:30 AM",
+   "title": "MW Football: North Dakota State University @ Hawai‘i",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-15-new-mexico-state-san-diego-state",
+   "date": "2026-11-15",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "Pac-12 MBB: New Mexico State @ San Diego State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-11-20-utep-air-force",
+   "date": "2026-11-20",
+   "start": "8:00 PM",
+   "end": "11:30 PM",
+   "title": "MW Football: UTEP @ Air Force",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-21-college-football-countdown",
+   "date": "2026-11-21",
+   "start": "12:00 PM",
+   "end": "12:30 PM",
+   "title": "College Football Countdown",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-21-north-carolina-virginia",
+   "date": "2026-11-21",
+   "start": "12:30 PM",
+   "end": "4:00 PM",
+   "title": "ACC Football: North Carolina @ Virginia",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-21-northern-illinois-university-north-dakot",
+   "date": "2026-11-21",
+   "start": "4:00 PM",
+   "end": "7:30 PM",
+   "title": "MW Football: Northern Illinois University @ North Dakota State University",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-21-cincinnati-unlv-streaming",
+   "date": "2026-11-21",
+   "start": "5:00 PM",
+   "end": "7:00 PM",
+   "title": "MW WBB: Cincinnati @ UNLV",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2026-11-21-colorado-state-fresno-state",
+   "date": "2026-11-21",
+   "start": "7:30 PM",
+   "end": "11:00 PM",
+   "title": "Pac-12 Football: Colorado State @ Fresno State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-22-mcneese-state-texas-state",
+   "date": "2026-11-22",
+   "start": "3:30 PM",
+   "end": "5:30 PM",
+   "title": "Pac-12 MBB: McNeese State @ Texas State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-11-27-air-force-new-mexico",
+   "date": "2026-11-27",
+   "start": "4:30 PM",
+   "end": "8:00 PM",
+   "title": "MW Football: Air Force @ New Mexico",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-28-cw-college-football-countdown",
+   "date": "2026-11-28",
+   "start": "2:30 PM",
+   "end": "3:00 PM",
+   "title": "CW College Football Countdown",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-28-virginia-virginia-tech",
+   "date": "2026-11-28",
+   "start": "3:00 PM",
+   "end": "6:30 PM",
+   "title": "ACC Football: Virginia @ Virginia Tech",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-28-san-diego-state-washington-state",
+   "date": "2026-11-28",
+   "start": "6:30 PM",
+   "end": "10:00 PM",
+   "title": "Pac-12 Football: San Diego State @ Washington State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-28-oregon-state-fresno-state",
+   "date": "2026-11-28",
+   "start": "10:00 PM",
+   "end": "1:30 AM",
+   "title": "Pac-12 Football: Oregon State @ Fresno State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-11-29-utah-state-new-mexico",
+   "date": "2026-11-29",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "MW MBB: Utah State @ New Mexico",
+   "kind": "M"
+  },
+  {
+   "id": "2026-11-29-north-dakota-state-vs-boise-state",
+   "date": "2026-11-29",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "Pac-12 MBB: North Dakota State vs. Boise State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-05-dayton-florida-state",
+   "date": "2026-12-05",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: Dayton @ Florida State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-05-new-mexico-state-new-mexico",
+   "date": "2026-12-05",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "MW MBB: New Mexico State @ New Mexico",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-05-byu-oregon-state",
+   "date": "2026-12-05",
+   "start": "4:30 PM",
+   "end": "6:30 PM",
+   "title": "Pac-12 WBB: BYU @ Oregon State",
+   "kind": "W"
+  },
+  {
+   "id": "2026-12-05-montana-utah-state",
+   "date": "2026-12-05",
+   "start": "6:30 PM",
+   "end": "8:30 PM",
+   "title": "Pac-12 MBB: Montana @ Utah State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-05-southern-miss-oregon-state",
+   "date": "2026-12-05",
+   "start": "8:30 PM",
+   "end": "10:30 PM",
+   "title": "Pac-12 MBB: Southern Miss @ Oregon State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-05-arizona-new-mexico",
+   "date": "2026-12-05",
+   "start": "10:30 PM",
+   "end": "12:30 AM",
+   "title": "MW WBB: Arizona @ New Mexico",
+   "kind": "W"
+  },
+  {
+   "id": "2026-12-06-virginia-tech-duke",
+   "date": "2026-12-06",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: Virginia Tech @ Duke",
+   "kind": "W"
+  },
+  {
+   "id": "2026-12-06-north-dakota-state-washington-state",
+   "date": "2026-12-06",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "Pac-12 MBB: North Dakota State @ Washington State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-09-incarnate-word-gonzaga",
+   "date": "2026-12-09",
+   "start": "9:00 PM",
+   "end": "11:00 PM",
+   "title": "Pac-12 MBB: Incarnate Word @ Gonzaga",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-11-wyoming-colorado-state",
+   "date": "2026-12-11",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "Pac-12 MBB: Wyoming @ Colorado State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-12-minnesota-smu",
+   "date": "2026-12-12",
+   "start": "1:30 PM",
+   "end": "3:45 PM",
+   "title": "ACC MBB: Minnesota @ SMU",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-12-unlv-vs-washington-state",
+   "date": "2026-12-12",
+   "start": "3:45 PM",
+   "end": "6:00 PM",
+   "title": "MW MBB: UNLV vs. Washington State",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-12-tlc-2026",
+   "date": "2026-12-12",
+   "start": "7:00 PM",
+   "end": "10:00 PM",
+   "title": "WWE PLE: TLC 2026",
+   "kind": "O",
+   "confirmed": true,
+   "adjusted": true
+  },
+  {
+   "id": "2026-12-12-winthrop-utah-state",
+   "date": "2026-12-12",
+   "start": "10:00 PM",
+   "end": "12:05 AM",
+   "title": "Pac-12 MBB: Winthrop @ Utah State",
+   "kind": "M",
+   "adjusted": true
+  },
+  {
+   "id": "2026-12-13-jack-jones-classic-murray-state-vs-santa",
+   "date": "2026-12-13",
+   "start": "12:05 AM",
+   "end": "2:05 AM",
+   "title": "MBB: Jack Jones Classic: Murray State vs. Santa Clara University",
+   "kind": "M",
+   "note": "Tip slid +5 (tentative)",
+   "adjusted": true
+  },
+  {
+   "id": "2026-12-13-western-carolina-virginia",
+   "date": "2026-12-13",
+   "start": "12:00 PM",
+   "end": "2:00 PM",
+   "title": "ACC MBB: Western Carolina @ Virginia",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-13-miami-louisville",
+   "date": "2026-12-13",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: Miami @ Louisville",
+   "kind": "W"
+  },
+  {
+   "id": "2026-12-13-oregon-oregon-state",
+   "date": "2026-12-13",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "Pac-12 WBB: Oregon @ Oregon State",
+   "kind": "W"
+  },
+  {
+   "id": "2026-12-19-eastern-michigan-louisville",
+   "date": "2026-12-19",
+   "start": "1:30 PM",
+   "end": "3:30 PM",
+   "title": "ACC MBB: Eastern Michigan @ Louisville",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-19-unlv-vs-smu",
+   "date": "2026-12-19",
+   "start": "3:30 PM",
+   "end": "5:30 PM",
+   "title": "MW MBB: UNLV vs. SMU",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-21-the-citadel-north-carolina",
+   "date": "2026-12-21",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "ACC MBB: The Citadel @ North Carolina",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-23-stanford-vs-oregon-state",
+   "date": "2026-12-23",
+   "start": "7:30 PM",
+   "end": "11:00 PM",
+   "title": "2026 SDCCU Poinsettia Bowl: Stanford vs. Oregon State",
+   "kind": "O"
+  },
+  {
+   "id": "2026-12-28-arizona-vs-duke",
+   "date": "2026-12-28",
+   "start": "5:00 PM",
+   "end": "8:30 PM",
+   "title": "2026 Onion Holiday Bowl: Arizona vs. Duke",
+   "kind": "O"
+  },
+  {
+   "id": "2026-12-30-louisville-virginia-tech",
+   "date": "2026-12-30",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "ACC MBB: Louisville @ Virginia Tech",
+   "kind": "M"
+  },
+  {
+   "id": "2026-12-30-utep-new-mexico-streaming",
+   "date": "2026-12-30",
+   "start": "9:00 PM",
+   "end": "11:00 PM",
+   "title": "MW WBB: UTEP @ New Mexico",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2026-12-31-cornell-gonzaga",
+   "date": "2026-12-31",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "Pac-12 MBB: Cornell @ Gonzaga",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-02-georgia-tech-syracuse",
+   "date": "2027-01-02",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: Georgia Tech @ Syracuse",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-02-california-duke",
+   "date": "2027-01-02",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: California @ Duke",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-02-north-dakota-state-vs-ohio",
+   "date": "2027-01-02",
+   "start": "4:30 PM",
+   "end": "8:15 PM",
+   "title": "2026 Snoop Dogg Arizona Bowl: North Dakota State vs. Ohio",
+   "kind": "O"
+  },
+  {
+   "id": "2027-01-02-nevada-wyoming",
+   "date": "2027-01-02",
+   "start": "8:15 PM",
+   "end": "10:30 PM",
+   "title": "MW MBB: Nevada @ Wyoming",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-03-north-carolina-clemson",
+   "date": "2027-01-03",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: North Carolina @ Clemson",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-03-washington-state-fresno-state",
+   "date": "2027-01-03",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "Pac-12 MBB: Washington State @ Fresno State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-06-texas-state-colorado-state-streaming",
+   "date": "2027-01-06",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "Pac-12 MBB: Texas State @ Colorado State",
+   "kind": "M",
+   "streaming": true
+  },
+  {
+   "id": "2027-01-06-new-mexico-grand-canyon-streaming",
+   "date": "2027-01-06",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "MW WBB: New Mexico @ Grand Canyon",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2027-01-06-gonzaga-washington-state",
+   "date": "2027-01-06",
+   "start": "9:00 PM",
+   "end": "11:00 PM",
+   "title": "Pac-12 MBB: Gonzaga @ Washington State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-09-wake-forest-clemson",
+   "date": "2027-01-09",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: Wake Forest @ Clemson",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-09-louisville-smu",
+   "date": "2027-01-09",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: Louisville @ SMU",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-09-unlv-wyoming-streaming",
+   "date": "2027-01-09",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "MW WBB: UNLV @ Wyoming",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2027-01-09-wyoming-grand-canyon",
+   "date": "2027-01-09",
+   "start": "4:30 PM",
+   "end": "6:45 PM",
+   "title": "MW MBB: Wyoming @ Grand Canyon",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-09-uc-davis-new-mexico",
+   "date": "2027-01-09",
+   "start": "6:45 PM",
+   "end": "9:00 PM",
+   "title": "MW MBB: UC Davis @ New Mexico",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-09-oregon-state-boise-state",
+   "date": "2027-01-09",
+   "start": "9:00 PM",
+   "end": "11:00 PM",
+   "title": "Pac-12 MBB: Oregon State @ Boise State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-09-oregon-state-utah-state",
+   "date": "2027-01-09",
+   "start": "11:00 PM",
+   "end": "1:00 AM",
+   "title": "Pac-12 WBB: Oregon State @ Utah State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-10-virginia-tech-virginia",
+   "date": "2027-01-10",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: Virginia Tech @ Virginia",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-10-boise-state-san-diego-state",
+   "date": "2027-01-10",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "Pac-12 WBB: Boise State @ San Diego State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-12-nevada-utep-streaming",
+   "date": "2027-01-12",
+   "start": "10:00 PM",
+   "end": "12:00 AM",
+   "title": "MW MBB: Nevada @ UTEP",
+   "kind": "M",
+   "streaming": true
+  },
+  {
+   "id": "2027-01-13-boston-college-virginia",
+   "date": "2027-01-13",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "ACC MBB: Boston College @ Virginia",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-16-smu-virginia-tech",
+   "date": "2027-01-16",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: SMU @ Virginia Tech",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-16-stanford-north-carolina",
+   "date": "2027-01-16",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: Stanford @ North Carolina",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-16-new-mexico-air-force",
+   "date": "2027-01-16",
+   "start": "4:30 PM",
+   "end": "6:45 PM",
+   "title": "MW MBB: New Mexico @ Air Force",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-16-utah-state-oregon-state",
+   "date": "2027-01-16",
+   "start": "6:45 PM",
+   "end": "9:00 PM",
+   "title": "Pac-12 MBB: Utah State @ Oregon State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-16-unlv-new-mexico-streaming",
+   "date": "2027-01-16",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "MW WBB: UNLV @ New Mexico",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2027-01-16-san-diego-state-colorado-state",
+   "date": "2027-01-16",
+   "start": "9:00 PM",
+   "end": "11:00 PM",
+   "title": "Pac-12 WBB: San Diego State @ Colorado State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-17-louisville-virginia-tech",
+   "date": "2027-01-17",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: Louisville @ Virginia Tech",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-17-washington-state-oregon-state",
+   "date": "2027-01-17",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "Pac-12 WBB: Washington State @ Oregon State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-20-hawai-i-grand-canyon",
+   "date": "2027-01-20",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "MW MBB: Hawai‘i @ Grand Canyon",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-23-wake-forest-nc-state",
+   "date": "2027-01-23",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: Wake Forest @ NC State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-23-notre-dame-duke",
+   "date": "2027-01-23",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: Notre Dame @ Duke",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-23-grand-canyon-new-mexico",
+   "date": "2027-01-23",
+   "start": "4:30 PM",
+   "end": "6:45 PM",
+   "title": "MW MBB: Grand Canyon @ New Mexico",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-23-washington-state-utah-state",
+   "date": "2027-01-23",
+   "start": "6:45 PM",
+   "end": "9:00 PM",
+   "title": "Pac-12 MBB: Washington State @ Utah State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-23-stanford-california",
+   "date": "2027-01-23",
+   "start": "9:00 PM",
+   "end": "11:00 PM",
+   "title": "ACC MBB: Stanford @ California",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-23-oregon-state-fresno-state",
+   "date": "2027-01-23",
+   "start": "11:00 PM",
+   "end": "1:00 AM",
+   "title": "Pac-12 WBB: Oregon State @ Fresno State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-24-san-diego-state-texas-state",
+   "date": "2027-01-24",
+   "start": "12:00 PM",
+   "end": "2:00 PM",
+   "title": "Pac-12 WBB: San Diego State @ Texas State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-24-louisville-smu",
+   "date": "2027-01-24",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: Louisville @ SMU",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-24-unlv-nevada",
+   "date": "2027-01-24",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "MW WBB: UNLV @ Nevada",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-27-georgia-tech-virginia",
+   "date": "2027-01-27",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "ACC MBB: Georgia Tech @ Virginia",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-27-oregon-state-washington-state",
+   "date": "2027-01-27",
+   "start": "10:00 PM",
+   "end": "12:00 AM",
+   "title": "Pac-12 MBB: Oregon State @ Washington State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-30-wake-forest-miami",
+   "date": "2027-01-30",
+   "start": "12:00 PM",
+   "end": "2:30 PM",
+   "title": "ACC MBB: Wake Forest @ Miami",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-30-boise-state-texas-state",
+   "date": "2027-01-30",
+   "start": "2:30 PM",
+   "end": "4:45 PM",
+   "title": "Pac-12 MBB: Boise State @ Texas State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-30-oregon-state-utah-state",
+   "date": "2027-01-30",
+   "start": "4:45 PM",
+   "end": "7:00 PM",
+   "title": "Pac-12 MBB: Oregon State @ Utah State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-30-nevada-unlv",
+   "date": "2027-01-30",
+   "start": "10:00 PM",
+   "end": "12:00 AM",
+   "title": "MW MBB: Nevada @ UNLV",
+   "kind": "M"
+  },
+  {
+   "id": "2027-01-31-stanford-notre-dame",
+   "date": "2027-01-31",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "title": "ACC WBB: Stanford @ Notre Dame",
+   "kind": "W"
+  },
+  {
+   "id": "2027-01-31-colorado-state-san-diego-state",
+   "date": "2027-01-31",
+   "start": "3:00 PM",
+   "end": "5:00 PM",
+   "title": "Pac-12 WBB: Colorado State @ San Diego State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-02-02-new-mexico-san-jose-state-streaming",
+   "date": "2027-02-02",
+   "start": "10:00 PM",
+   "end": "12:00 AM",
+   "title": "MW MBB: New Mexico @ San Jose State",
+   "kind": "M",
+   "streaming": true
+  },
+  {
+   "id": "2027-02-03-california-smu",
+   "date": "2027-02-03",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "ACC MBB: California @ SMU",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-03-grand-canyon-unlv-streaming",
+   "date": "2027-02-03",
+   "start": "9:30 PM",
+   "end": "11:30 PM",
+   "title": "MW WBB: Grand Canyon @ UNLV",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2027-02-04-colorado-state-fresno-state-streaming",
+   "date": "2027-02-04",
+   "start": "9:00 PM",
+   "end": "11:00 PM",
+   "title": "Pac-12 MBB: Colorado State @ Fresno State",
+   "kind": "M",
+   "streaming": true
+  },
+  {
+   "id": "2027-02-06-california-clemson",
+   "date": "2027-02-06",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: California @ Clemson",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-06-georgia-tech-north-carolina",
+   "date": "2027-02-06",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: Georgia Tech @ North Carolina",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-06-grand-canyon-new-mexico-streaming",
+   "date": "2027-02-06",
+   "start": "3:00 PM",
+   "end": "5:00 PM",
+   "title": "MW WBB: Grand Canyon @ New Mexico",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2027-02-06-wyoming-nevada",
+   "date": "2027-02-06",
+   "start": "4:30 PM",
+   "end": "6:45 PM",
+   "title": "MW MBB: Wyoming @ Nevada",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-06-utah-state-fresno-state",
+   "date": "2027-02-06",
+   "start": "6:45 PM",
+   "end": "9:00 PM",
+   "title": "Pac-12 MBB: Utah State @ Fresno State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-06-texas-state-washington-state",
+   "date": "2027-02-06",
+   "start": "9:00 PM",
+   "end": "11:00 PM",
+   "title": "Pac-12 MBB: Texas State @ Washington State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-06-san-diego-state-gonzaga",
+   "date": "2027-02-06",
+   "start": "11:00 PM",
+   "end": "1:00 AM",
+   "title": "Pac-12 WBB: San Diego State @ Gonzaga",
+   "kind": "W"
+  },
+  {
+   "id": "2027-02-07-miami-duke",
+   "date": "2027-02-07",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "ACC WBB: Miami @ Duke",
+   "kind": "W"
+  },
+  {
+   "id": "2027-02-07-oregon-state-washington-state",
+   "date": "2027-02-07",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "Pac-12 WBB: Oregon State @ Washington State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-02-10-gonzaga-boise-state",
+   "date": "2027-02-10",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "Pac-12 MBB: Gonzaga @ Boise State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-11-san-diego-state-texas-state",
+   "date": "2027-02-11",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "Pac-12 MBB: San Diego State @ Texas State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-13-boston-college-nc-state",
+   "date": "2027-02-13",
+   "start": "1:00 PM",
+   "end": "3:15 PM",
+   "title": "ACC MBB: Boston College @ NC State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-13-clemson-florida-state",
+   "date": "2027-02-13",
+   "start": "3:15 PM",
+   "end": "5:30 PM",
+   "title": "ACC MBB: Clemson @ Florida State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-13-hawai-i-wyoming",
+   "date": "2027-02-13",
+   "start": "5:30 PM",
+   "end": "7:45 PM",
+   "title": "MW MBB: Hawai‘i @ Wyoming",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-13-colorado-state-washington-state",
+   "date": "2027-02-13",
+   "start": "7:45 PM",
+   "end": "10:00 PM",
+   "title": "Pac-12 MBB: Colorado State @ Washington State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-13-new-mexico-unlv",
+   "date": "2027-02-13",
+   "start": "10:00 PM",
+   "end": "12:00 AM",
+   "title": "MW WBB: New Mexico @ UNLV",
+   "kind": "W"
+  },
+  {
+   "id": "2027-02-14-washington-state-colorado-state",
+   "date": "2027-02-14",
+   "start": "1:30 PM",
+   "end": "3:30 PM",
+   "title": "Pac-12 WBB: Washington State @ Colorado State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-02-14-texas-state-oregon-state",
+   "date": "2027-02-14",
+   "start": "3:30 PM",
+   "end": "5:30 PM",
+   "title": "Pac-12 MBB: Texas State @ Oregon State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-16-grand-canyon-air-force-streaming",
+   "date": "2027-02-16",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "MW MBB: Grand Canyon @ Air Force",
+   "kind": "M",
+   "streaming": true
+  },
+  {
+   "id": "2027-02-17-san-diego-state-utah-state",
+   "date": "2027-02-17",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "Pac-12 MBB: San Diego State @ Utah State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-17-wyoming-new-mexico-streaming",
+   "date": "2027-02-17",
+   "start": "9:00 PM",
+   "end": "11:00 PM",
+   "title": "MW WBB: Wyoming @ New Mexico",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2027-02-20-notre-dame-miami",
+   "date": "2027-02-20",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: Notre Dame @ Miami",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-20-syracuse-smu",
+   "date": "2027-02-20",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "ACC MBB: Syracuse @ SMU",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-20-air-force-wyoming-streaming",
+   "date": "2027-02-20",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "MW WBB: Air Force @ Wyoming",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2027-02-20-nascar-countdown-live",
+   "date": "2027-02-20",
+   "start": "4:30 PM",
+   "end": "5:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-02-20-daytona-international-speedway",
+   "date": "2027-02-20",
+   "start": "5:30 PM",
+   "end": "8:30 PM",
+   "title": "NASCAR: Daytona International Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-02-20-nevada-hawai-i",
+   "date": "2027-02-20",
+   "start": "8:30 PM",
+   "end": "10:30 PM",
+   "title": "MW MBB: Nevada @ Hawai‘i",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-20-oregon-state-fresno-state",
+   "date": "2027-02-20",
+   "start": "10:30 PM",
+   "end": "12:30 AM",
+   "title": "Pac-12 MBB: Oregon State @ Fresno State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-21-florida-state-north-carolina",
+   "date": "2027-02-21",
+   "start": "12:00 PM",
+   "end": "2:00 PM",
+   "title": "ACC WBB: Florida State @ North Carolina",
+   "kind": "W"
+  },
+  {
+   "id": "2027-02-21-colorado-state-oregon-state",
+   "date": "2027-02-21",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "Pac-12 WBB: Colorado State @ Oregon State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-02-21-unlv-grand-canyon-streaming",
+   "date": "2027-02-21",
+   "start": "3:00 PM",
+   "end": "5:00 PM",
+   "title": "MW WBB: UNLV @ Grand Canyon",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2027-02-21-pba-opening-weekend",
+   "date": "2027-02-21",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA Bowling: PBA Opening Weekend",
+   "kind": "O"
+  },
+  {
+   "id": "2027-02-23-utep-grand-canyon-streaming",
+   "date": "2027-02-23",
+   "start": "6:00 PM",
+   "end": "8:00 PM",
+   "title": "MW MBB: UTEP @ Grand Canyon",
+   "kind": "M",
+   "streaming": true
+  },
+  {
+   "id": "2027-02-24-hawai-i-new-mexico",
+   "date": "2027-02-24",
+   "start": "8:00 PM",
+   "end": "10:00 PM",
+   "title": "MW MBB: Hawai‘i @ New Mexico",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-25-boise-state-washington-state-streaming",
+   "date": "2027-02-25",
+   "start": "9:00 PM",
+   "end": "11:00 PM",
+   "title": "Pac-12 MBB: Boise State @ Washington State",
+   "kind": "M",
+   "streaming": true
+  },
+  {
+   "id": "2027-02-27-smu-georgia-tech",
+   "date": "2027-02-27",
+   "start": "12:00 PM",
+   "end": "2:15 PM",
+   "title": "ACC MBB: SMU @ Georgia Tech",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-27-washington-state-texas-state",
+   "date": "2027-02-27",
+   "start": "2:15 PM",
+   "end": "4:30 PM",
+   "title": "Pac-12 MBB: Washington State @ Texas State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-27-nascar-countdown-live",
+   "date": "2027-02-27",
+   "start": "4:30 PM",
+   "end": "5:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-02-27-nevada-unlv-streaming",
+   "date": "2027-02-27",
+   "start": "5:00 PM",
+   "end": "7:00 PM",
+   "title": "MW WBB: Nevada @ UNLV",
+   "kind": "W",
+   "streaming": true
+  },
+  {
+   "id": "2027-02-27-echopark-speedway-atlanta",
+   "date": "2027-02-27",
+   "start": "5:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: EchoPark Speedway Atlanta",
+   "kind": "O"
+  },
+  {
+   "id": "2027-02-27-syracuse-notre-dame",
+   "date": "2027-02-27",
+   "start": "8:00 PM",
+   "end": "10:15 PM",
+   "title": "ACC MBB: Syracuse @ Notre Dame",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-27-colorado-state-oregon-state",
+   "date": "2027-02-27",
+   "start": "10:15 PM",
+   "end": "12:30 AM",
+   "title": "Pac-12 MBB: Colorado State @ Oregon State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-02-28-clemson-nc-state",
+   "date": "2027-02-28",
+   "start": "12:00 PM",
+   "end": "2:00 PM",
+   "title": "ACC WBB: Clemson @ NC State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-02-28-boise-state-washington-state",
+   "date": "2027-02-28",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "Pac-12 WBB: Boise State @ Washington State",
+   "kind": "W"
+  },
+  {
+   "id": "2027-02-28-pba-pete-weber-championship",
+   "date": "2027-02-28",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA Bowling: PBA Pete Weber Championship",
+   "kind": "O"
+  },
+  {
+   "id": "2027-02-28-deadline-2027",
+   "date": "2027-02-28",
+   "start": "7:00 PM",
+   "end": "10:00 PM",
+   "title": "WWE PLE: Deadline 2027",
+   "kind": "O"
+  },
+  {
+   "id": "2027-03-03-oregon-state-gonzaga",
+   "date": "2027-03-03",
+   "start": "9:00 PM",
+   "end": "11:00 PM",
+   "title": "Pac-12 MBB: Oregon State @ Gonzaga",
+   "kind": "M"
+  },
+  {
+   "id": "2027-03-06-nc-state-virginia",
+   "date": "2027-03-06",
+   "start": "12:00 PM",
+   "end": "2:30 PM",
+   "title": "ACC MBB: NC State @ Virginia",
+   "kind": "M"
+  },
+  {
+   "id": "2027-03-06-nascar-countdown-live",
+   "date": "2027-03-06",
+   "start": "2:30 PM",
+   "end": "3:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-03-06-uc-davis-grand-canyon-streaming",
+   "date": "2027-03-06",
+   "start": "3:00 PM",
+   "end": "5:00 PM",
+   "title": "MW MBB: UC Davis @ Grand Canyon",
+   "kind": "M",
+   "streaming": true
+  },
+  {
+   "id": "2027-03-06-circuit-of-the-americas-austin",
+   "date": "2027-03-06",
+   "start": "3:00 PM",
+   "end": "5:30 PM",
+   "title": "NASCAR: Circuit of the Americas (Austin)",
+   "kind": "O"
+  },
+  {
+   "id": "2027-03-06-wake-forest-syracuse",
+   "date": "2027-03-06",
+   "start": "5:30 PM",
+   "end": "7:45 PM",
+   "title": "ACC MBB: Wake Forest @ Syracuse",
+   "kind": "M"
+  },
+  {
+   "id": "2027-03-06-utah-state-washington-state",
+   "date": "2027-03-06",
+   "start": "7:45 PM",
+   "end": "10:00 PM",
+   "title": "Pac-12 MBB: Utah State @ Washington State",
+   "kind": "M"
+  },
+  {
+   "id": "2027-03-06-washington-state-gonzaga",
+   "date": "2027-03-06",
+   "start": "10:00 PM",
+   "end": "12:00 AM",
+   "title": "Pac-12 WBB: Washington State @ Gonzaga",
+   "kind": "W"
+  },
+  {
+   "id": "2027-03-07-gobowling-us-open",
+   "date": "2027-03-07",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA Bowling: GoBowling US Open",
+   "kind": "O"
+  },
+  {
+   "id": "2027-03-12-the-2027-pac-12-women-s-tournament-semif",
+   "date": "2027-03-12",
+   "start": "2:30 PM",
+   "end": "5:00 PM",
+   "title": "Pac-12 WBB: The 2027 Pac-12 Women's Tournament Semifinals",
+   "kind": "W"
+  },
+  {
+   "id": "2027-03-12-the-2027-pac-12-women-s-tournament-semif-2",
+   "date": "2027-03-12",
+   "start": "5:00 PM",
+   "end": "7:00 PM",
+   "title": "Pac-12 WBB: The 2027 Pac-12 Women's Tournament Semifinals",
+   "kind": "W"
+  },
+  {
+   "id": "2027-03-13-the-2027-pac-12-women-s-tournament-champ",
+   "date": "2027-03-13",
+   "start": "2:30 PM",
+   "end": "5:00 PM",
+   "title": "Pac-12 WBB: The 2027 Pac-12 Women's Tournament Championship Game",
+   "kind": "W"
+  },
+  {
+   "id": "2027-03-13-phoenix-raceway",
+   "date": "2027-03-13",
+   "start": "5:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: Phoenix Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-03-14-pba-signature-series-1",
+   "date": "2027-03-14",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA Bowling: PBA Signature Series 1",
+   "kind": "O"
+  },
+  {
+   "id": "2027-03-20-nascar-countdown-live",
+   "date": "2027-03-20",
+   "start": "4:30 PM",
+   "end": "5:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-03-20-las-vegas-motor-speedway",
+   "date": "2027-03-20",
+   "start": "5:30 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Las Vegas Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-03-21-pba-signature-series-2",
+   "date": "2027-03-21",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA Bowling: PBA Signature Series 2",
+   "kind": "O"
+  },
+  {
+   "id": "2027-03-28-usbc-masters",
+   "date": "2027-03-28",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA Bowling: USBC Masters",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-03-nascar-countdown-live",
+   "date": "2027-04-03",
+   "start": "2:30 PM",
+   "end": "3:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-03-darlington-raceway",
+   "date": "2027-04-03",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "NASCAR: Darlington Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-04-argentina",
+   "date": "2027-04-04",
+   "start": "1:30 PM",
+   "end": "3:00 PM",
+   "title": "MotoGP: Argentina",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-04-pba-signature-series-3",
+   "date": "2027-04-04",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA Bowling: PBA Signature Series 3",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-10-nascar-countdown-live",
+   "date": "2027-04-10",
+   "start": "5:00 PM",
+   "end": "6:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-10-bristol-motor-speedway",
+   "date": "2027-04-10",
+   "start": "6:00 PM",
+   "end": "8:30 PM",
+   "title": "NASCAR: Bristol Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-10-stand-and-deliver-2027",
+   "date": "2027-04-10",
+   "start": "8:30 PM",
+   "end": "11:30 PM",
+   "title": "WWE PLE: Stand and Deliver 2027",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-11-pba-doubles-championship",
+   "date": "2027-04-11",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "title": "PBA Bowling: PBA Doubles Championship",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-11-brazil",
+   "date": "2027-04-11",
+   "start": "3:00 PM",
+   "end": "4:30 PM",
+   "title": "MotoGP: Brazil",
+   "kind": "O",
+   "note": "Tape delayed"
+  },
+  {
+   "id": "2027-04-17-nascar-countdown-live",
+   "date": "2027-04-17",
+   "start": "3:30 PM",
+   "end": "4:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-17-martinsville-speedway",
+   "date": "2027-04-17",
+   "start": "4:30 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Martinsville Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-18-pba-players-championship",
+   "date": "2027-04-18",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA Bowling: PBA Players Championship",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-24-nascar-countdown-live",
+   "date": "2027-04-24",
+   "start": "3:00 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-24-talladega-superspeedway",
+   "date": "2027-04-24",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Talladega Superspeedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-25-austin",
+   "date": "2027-04-25",
+   "start": "2:30 PM",
+   "end": "4:00 PM",
+   "title": "MotoGP: Austin",
+   "kind": "O"
+  },
+  {
+   "id": "2027-04-25-pba-players-championship",
+   "date": "2027-04-25",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA Bowling: PBA Players Championship",
+   "kind": "O"
+  },
+  {
+   "id": "2027-05-01-nascar-countdown-live",
+   "date": "2027-05-01",
+   "start": "3:30 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-05-01-texas-motor-speedway",
+   "date": "2027-05-01",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Texas Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-05-02-pba-all-star-event",
+   "date": "2027-05-02",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA Bowling: PBA All-Star Event",
+   "kind": "O"
+  },
+  {
+   "id": "2027-05-09-pba-tournament-of-champions",
+   "date": "2027-05-09",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "PBA Bowling: PBA Tournament of Champions",
+   "kind": "O"
+  },
+  {
+   "id": "2027-05-15-nascar-countdown-live",
+   "date": "2027-05-15",
+   "start": "3:00 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-05-15-dover-motor-speedway",
+   "date": "2027-05-15",
+   "start": "4:00 PM",
+   "end": "6:30 PM",
+   "title": "NASCAR: Dover Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-05-22-nascar-countdown-live",
+   "date": "2027-05-22",
+   "start": "3:30 PM",
+   "end": "4:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-05-22-north-wilkesboro-speedway",
+   "date": "2027-05-22",
+   "start": "4:30 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: North Wilkesboro Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-05-29-nascar-countdown-live",
+   "date": "2027-05-29",
+   "start": "4:00 PM",
+   "end": "5:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-05-29-charlotte-motor-speedway",
+   "date": "2027-05-29",
+   "start": "5:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Charlotte Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-06-05-nascar-countdown-live",
+   "date": "2027-06-05",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-06-05-nashville-superspeedway",
+   "date": "2027-06-05",
+   "start": "7:30 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: Nashville Superspeedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-06-12-nascar-countdown-live",
+   "date": "2027-06-12",
+   "start": "3:00 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-06-12-pocono-raceway",
+   "date": "2027-06-12",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Pocono Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-06-26-nascar-countdown-live",
+   "date": "2027-06-26",
+   "start": "3:00 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-06-26-chicagoland-speedway",
+   "date": "2027-06-26",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Chicagoland Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-06-27-the-great-american-bash-2027",
+   "date": "2027-06-27",
+   "start": "7:00 PM",
+   "end": "10:00 PM",
+   "title": "WWE PLE: The Great American Bash 2027",
+   "kind": "O"
+  },
+  {
+   "id": "2027-07-03-nascar-countdown-live",
+   "date": "2027-07-03",
+   "start": "4:00 PM",
+   "end": "5:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-07-03-iowa-speedway",
+   "date": "2027-07-03",
+   "start": "5:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Iowa Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-07-10-nascar-countdown-live",
+   "date": "2027-07-10",
+   "start": "5:00 PM",
+   "end": "5:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-07-10-sonoma-raceway",
+   "date": "2027-07-10",
+   "start": "5:30 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Sonoma Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-07-11-fort-collins-co",
+   "date": "2027-07-11",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "PBR Team Series: Fort Collins, CO",
+   "kind": "O"
+  },
+  {
+   "id": "2027-07-24-nascar-countdown-live",
+   "date": "2027-07-24",
+   "start": "3:00 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-07-24-indianapolis-motor-speedway",
+   "date": "2027-07-24",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Indianapolis Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-07-31-nascar-countdown-live",
+   "date": "2027-07-31",
+   "start": "4:00 PM",
+   "end": "5:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-07-31-naval-base-coronado-san-diego",
+   "date": "2027-07-31",
+   "start": "5:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Naval Base Coronado (San Diego)",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-01-anaheim-ca",
+   "date": "2027-08-01",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "PBR Team Series: Anaheim, CA",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-08-oklahoma-city-ok",
+   "date": "2027-08-08",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "PBR Team Series: Oklahoma City, OK",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-13-nascar-countdown-live",
+   "date": "2027-08-13",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-13-bristol-motor-speedway",
+   "date": "2027-08-13",
+   "start": "7:30 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: Bristol Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-15-austin-tx",
+   "date": "2027-08-15",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "PBR Team Series: Austin, TX",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-21-nascar-countdown-live",
+   "date": "2027-08-21",
+   "start": "6:30 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-21-world-wide-technology-raceway-st-louis",
+   "date": "2027-08-21",
+   "start": "7:00 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: World Wide Technology Raceway (St. Louis)",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-22-nashville-tn",
+   "date": "2027-08-22",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "PBR Team Series: Nashville, TN",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-27-nascar-countdown-live",
+   "date": "2027-08-27",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-27-daytona-international-speedway",
+   "date": "2027-08-27",
+   "start": "7:30 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: Daytona International Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-28-football-countdown",
+   "date": "2027-08-28",
+   "start": "3:00 PM",
+   "end": "3:30 PM",
+   "title": "FOOTBALL COUNTDOWN",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-28-college-football",
+   "date": "2027-08-28",
+   "start": "3:30 PM",
+   "end": "7:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-29-sunrise-fl",
+   "date": "2027-08-29",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "PBR Team Series: Sunrise, FL",
+   "kind": "O"
+  },
+  {
+   "id": "2027-08-29-heatwave-2027",
+   "date": "2027-08-29",
+   "start": "7:00 PM",
+   "end": "10:00 PM",
+   "title": "WWE PLE: Heatwave 2027",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-04-college-football",
+   "date": "2027-09-04",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-04-college-football-2",
+   "date": "2027-09-04",
+   "start": "3:30 PM",
+   "end": "7:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-04-nascar-countdown-live",
+   "date": "2027-09-04",
+   "start": "7:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-04-darlington-raceway",
+   "date": "2027-09-04",
+   "start": "8:00 PM",
+   "end": "10:30 PM",
+   "title": "NASCAR: Darlington Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-04-college-football-3",
+   "date": "2027-09-04",
+   "start": "10:30 PM",
+   "end": "2:00 AM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-06-indianapolis-us-nationals",
+   "date": "2027-09-06",
+   "start": "2:00 PM",
+   "end": "5:00 PM",
+   "title": "NHRA: Indianapolis (US Nationals)",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-10-nascar-countdown-live",
+   "date": "2027-09-10",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-10-richmond",
+   "date": "2027-09-10",
+   "start": "7:30 PM",
+   "end": "10:00 PM",
+   "title": "NASCAR: Richmond",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-11-football-countdown",
+   "date": "2027-09-11",
+   "start": "12:00 PM",
+   "end": "12:30 PM",
+   "title": "FOOTBALL COUNTDOWN",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-11-college-football",
+   "date": "2027-09-11",
+   "start": "12:30 PM",
+   "end": "4:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-11-college-football-2",
+   "date": "2027-09-11",
+   "start": "4:00 PM",
+   "end": "7:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-11-college-football-3",
+   "date": "2027-09-11",
+   "start": "7:30 PM",
+   "end": "11:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-12-tampa-fl",
+   "date": "2027-09-12",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "PBR Team Series: Tampa, FL",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-18-nascar-countdown-live",
+   "date": "2027-09-18",
+   "start": "12:00 PM",
+   "end": "12:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-18-watkins-glen-international",
+   "date": "2027-09-18",
+   "start": "12:30 PM",
+   "end": "3:00 PM",
+   "title": "NASCAR: Watkins Glen International",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-18-football-countdown",
+   "date": "2027-09-18",
+   "start": "3:00 PM",
+   "end": "3:30 PM",
+   "title": "FOOTBALL COUNTDOWN",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-18-college-football",
+   "date": "2027-09-18",
+   "start": "3:30 PM",
+   "end": "7:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-18-college-football-2",
+   "date": "2027-09-18",
+   "start": "7:00 PM",
+   "end": "10:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-18-college-football-3",
+   "date": "2027-09-18",
+   "start": "10:30 PM",
+   "end": "2:00 AM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-19-michigan",
+   "date": "2027-09-19",
+   "start": "2:30 PM",
+   "end": "4:30 PM",
+   "title": "NHRA: Michigan",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-19-greensboro-nc",
+   "date": "2027-09-19",
+   "start": "4:30 PM",
+   "end": "7:00 PM",
+   "title": "PBR Team Series: Greensboro, NC",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-25-football-countdown",
+   "date": "2027-09-25",
+   "start": "12:00 PM",
+   "end": "12:30 PM",
+   "title": "FOOTBALL COUNTDOWN",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-25-college-football",
+   "date": "2027-09-25",
+   "start": "12:30 PM",
+   "end": "4:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-25-college-football-2",
+   "date": "2027-09-25",
+   "start": "4:00 PM",
+   "end": "7:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-25-college-football-3",
+   "date": "2027-09-25",
+   "start": "7:30 PM",
+   "end": "11:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-09-26-north-carolina",
+   "date": "2027-09-26",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "NHRA: North Carolina",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-02-college-football",
+   "date": "2027-10-02",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-02-nascar-countdown-live",
+   "date": "2027-10-02",
+   "start": "3:30 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-02-kansas-speedway",
+   "date": "2027-10-02",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Kansas Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-02-college-football-2",
+   "date": "2027-10-02",
+   "start": "7:00 PM",
+   "end": "10:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-02-college-football-3",
+   "date": "2027-10-02",
+   "start": "10:30 PM",
+   "end": "2:00 AM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-03-st-louis-mo",
+   "date": "2027-10-03",
+   "start": "3:00 PM",
+   "end": "5:00 PM",
+   "title": "NHRA: St Louis, MO",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-03-fort-worth-tx",
+   "date": "2027-10-03",
+   "start": "5:00 PM",
+   "end": "7:30 PM",
+   "title": "PBR Team Series: Fort Worth, TX",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-09-college-football",
+   "date": "2027-10-09",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-09-college-football-2",
+   "date": "2027-10-09",
+   "start": "3:30 PM",
+   "end": "7:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-09-nascar-countdown-live",
+   "date": "2027-10-09",
+   "start": "7:00 PM",
+   "end": "7:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-09-las-vegas-motor-speedway",
+   "date": "2027-10-09",
+   "start": "7:30 PM",
+   "end": "10:30 PM",
+   "title": "NASCAR: Las Vegas Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-09-college-football-3",
+   "date": "2027-10-09",
+   "start": "10:30 PM",
+   "end": "2:00 AM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-10-ridgedale-mo",
+   "date": "2027-10-10",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "PBR Team Series: Ridgedale, MO",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-16-college-football",
+   "date": "2027-10-16",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-16-nascar-countdown-live",
+   "date": "2027-10-16",
+   "start": "3:30 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-16-charlotte-motor-speedway",
+   "date": "2027-10-16",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Charlotte Motor Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-16-college-football-2",
+   "date": "2027-10-16",
+   "start": "7:00 PM",
+   "end": "10:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-16-college-football-3",
+   "date": "2027-10-16",
+   "start": "10:30 PM",
+   "end": "2:00 AM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-17-belmont-ny",
+   "date": "2027-10-17",
+   "start": "1:30 PM",
+   "end": "4:00 PM",
+   "title": "PBR Team Series: Belmont, NY",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-17-dallas-tx",
+   "date": "2027-10-17",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "NHRA: Dallas, TX",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-23-college-football",
+   "date": "2027-10-23",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-23-nascar-countdown-live",
+   "date": "2027-10-23",
+   "start": "3:30 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-23-phoenix-raceway",
+   "date": "2027-10-23",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Phoenix Raceway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-23-college-football-2",
+   "date": "2027-10-23",
+   "start": "7:00 PM",
+   "end": "10:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-23-college-football-3",
+   "date": "2027-10-23",
+   "start": "10:30 PM",
+   "end": "2:00 AM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-24-glendale-az",
+   "date": "2027-10-24",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "PBR Team Series: Glendale, AZ",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-30-college-football",
+   "date": "2027-10-30",
+   "start": "11:30 AM",
+   "end": "3:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-30-nascar-countdown-live",
+   "date": "2027-10-30",
+   "start": "3:00 PM",
+   "end": "3:30 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-30-talladega-superspeedway",
+   "date": "2027-10-30",
+   "start": "3:30 PM",
+   "end": "6:00 PM",
+   "title": "NASCAR: Talladega Superspeedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-30-halloween-havoc-2027",
+   "date": "2027-10-30",
+   "start": "6:00 PM",
+   "end": "9:00 PM",
+   "title": "WWE PLE: Halloween Havoc 2027",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-30-college-football-2",
+   "date": "2027-10-30",
+   "start": "9:00 PM",
+   "end": "12:30 AM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-10-31-las-vegas-nv",
+   "date": "2027-10-31",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "NHRA: Las Vegas, NV",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-06-college-football",
+   "date": "2027-11-06",
+   "start": "12:00 PM",
+   "end": "3:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-06-nascar-countdown-live",
+   "date": "2027-11-06",
+   "start": "3:30 PM",
+   "end": "4:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-06-martinsville-speedway",
+   "date": "2027-11-06",
+   "start": "4:00 PM",
+   "end": "7:00 PM",
+   "title": "NASCAR: Martinsville Speedway",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-06-college-football-2",
+   "date": "2027-11-06",
+   "start": "7:00 PM",
+   "end": "10:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-06-college-football-3",
+   "date": "2027-11-06",
+   "start": "10:30 PM",
+   "end": "2:00 AM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-13-football-countdown",
+   "date": "2027-11-13",
+   "start": "12:00 PM",
+   "end": "12:30 PM",
+   "title": "FOOTBALL COUNTDOWN",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-13-college-football",
+   "date": "2027-11-13",
+   "start": "12:30 PM",
+   "end": "4:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-13-nascar-countdown-live",
+   "date": "2027-11-13",
+   "start": "4:00 PM",
+   "end": "5:00 PM",
+   "title": "NASCAR: NASCAR Countdown Live",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-13-homestead-miami-speedway-championship",
+   "date": "2027-11-13",
+   "start": "5:00 PM",
+   "end": "8:00 PM",
+   "title": "NASCAR: Homestead-Miami Speedway (Championship)",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-13-college-football-2",
+   "date": "2027-11-13",
+   "start": "8:00 PM",
+   "end": "11:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-14-women-s-basketball",
+   "date": "2027-11-14",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "title": "Women's Basketball",
+   "kind": "W"
+  },
+  {
+   "id": "2027-11-14-women-s-basketball-2",
+   "date": "2027-11-14",
+   "start": "3:00 PM",
+   "end": "5:00 PM",
+   "title": "Women's Basketball",
+   "kind": "W"
+  },
+  {
+   "id": "2027-11-14-pomona-ca",
+   "date": "2027-11-14",
+   "start": "5:00 PM",
+   "end": "7:00 PM",
+   "title": "NHRA: Pomona, CA",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-20-football-countdown",
+   "date": "2027-11-20",
+   "start": "12:00 PM",
+   "end": "12:30 PM",
+   "title": "FOOTBALL COUNTDOWN",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-20-college-football",
+   "date": "2027-11-20",
+   "start": "12:30 PM",
+   "end": "4:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-20-college-football-2",
+   "date": "2027-11-20",
+   "start": "4:00 PM",
+   "end": "7:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-20-college-football-3",
+   "date": "2027-11-20",
+   "start": "7:30 PM",
+   "end": "11:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-21-women-s-basketball",
+   "date": "2027-11-21",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "title": "Women's Basketball",
+   "kind": "W"
+  },
+  {
+   "id": "2027-11-21-women-s-basketball-2",
+   "date": "2027-11-21",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "title": "Women's Basketball",
+   "kind": "W"
+  },
+  {
+   "id": "2027-11-27-football-countdown",
+   "date": "2027-11-27",
+   "start": "12:00 PM",
+   "end": "12:30 PM",
+   "title": "FOOTBALL COUNTDOWN",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-27-college-football",
+   "date": "2027-11-27",
+   "start": "12:30 PM",
+   "end": "4:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-27-college-football-2",
+   "date": "2027-11-27",
+   "start": "4:00 PM",
+   "end": "7:30 PM",
+   "title": "College Football",
+   "kind": "O"
+  },
+  {
+   "id": "2027-11-27-college-football-3",
+   "date": "2027-11-27",
+   "start": "7:30 PM",
+   "end": "11:00 PM",
+   "title": "College Football",
+   "kind": "O"
+  }
+ ]
+}

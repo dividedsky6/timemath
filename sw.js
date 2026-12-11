@@ -1,7 +1,7 @@
 // Cache-first: the app opens instantly from the phone, even with no or weak signal.
 // Updates are fetched quietly in the background and show up on the next launch.
-const CACHE = "air-traffic-v10";
-const FILES = ["./", "./index.html", "./core.js", "./app.js", "./manifest.webmanifest",
+const CACHE = "air-traffic-v11";
+const FILES = ["./", "./index.html", "./core.js", "./app.js", "./manifest.webmanifest", "./schedule.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

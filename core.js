@@ -147,8 +147,9 @@
     var list = games.map(function (g) {
       var st = parseTime(g.start), en = parseTime(g.end);
       if (st === null || en === null || !g.date) return null;
-      var a = toAbs(g.date, st, s.entryZone);
-      var b = toAbs(g.date, en, s.entryZone);
+      var z = g.zone || s.entryZone;
+      var a = toAbs(g.date, st, z);
+      var b = toAbs(g.date, en, z);
       if (b <= a) b += DAY; // crosses midnight
       return Object.assign({}, g, { absStart: a, absEnd: b });
     }).filter(Boolean).sort(function (x, y) { return x.absStart - y.absStart; });
@@ -168,7 +169,16 @@
     return items;
   }
 
-  var api = { ZONES: ZONES, parseDur: parseDur, parseTime: parseTime, fmtTime: fmtTime, fmtDur: fmtDur,
+  // Week window: Monday 12:00 PM ET to the next Monday 12:00 PM ET. abs is our ET-anchored frame.
+  function weekStart(abs, offsetWeeks) {
+    var d = new Date(abs * 1000);
+    var sinceMon = (d.getUTCDay() + 6) % 7;
+    var mon = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - sinceMon) / 1000 + 12 * 3600;
+    if (abs < mon) mon -= 7 * DAY;
+    return mon + (offsetWeeks || 0) * 7 * DAY;
+  }
+
+  var api = { weekStart: weekStart, ZONES: ZONES, parseDur: parseDur, parseTime: parseTime, fmtTime: fmtTime, fmtDur: fmtDur,
     toAbs: toAbs, fromAbs: fromAbs, termFor: termFor, kindLabel: kindLabel, handoff: handoff, rundown: rundown, mod: mod };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.AT = api;
