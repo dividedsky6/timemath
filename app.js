@@ -48,14 +48,18 @@
   function tm(abs) { return AT.fmtTime(disp(abs).secs); }
   function tmShort(abs) { return AT.fmtTime(disp(abs).secs, { short: true }); }
 
+  // Clock correction: milliseconds to add to the phone's clock, measured against an internet time server
+  var clockOffset = typeof state.clockOffset === "number" ? state.clockOffset : 0;
+  function nowMs() { return Date.now() + clockOffset; }
+
   // Current Eastern wall time as our absolute frame (ET treated as base)
   function nowAbs() {
     try {
       var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
-        hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date(nowMs()));
       var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
       return Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute, +o.second) / 1000;
-    } catch (e) { return Date.now() / 1000; }
+    } catch (e) { return Math.floor(nowMs() / 1000); }
   }
   function nowSecsDisplay() { return disp(nowAbs()).secs; }
 
@@ -204,6 +208,10 @@
       '<div class="small muted">' + a.dayLabel + ' noon – ' + b.dayLabel + ' · flips Mon 12:00 PM ET</div></div>' +
       '<button class="btn sm" data-week="1" aria-label="Next week">›</button></div>' +
       (weekOffset !== 0 ? '<div style="text-align:center;margin:-2px 0 6px"><button class="btn sm ghost" data-week="0">Back to this week</button></div>' : '');
+  }
+  function agoText(t) {
+    var m = Math.round((Date.now() - t) / 60000);
+    return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " hr ago" : Math.round(m / 1440) + " days ago";
   }
   function shortName(t) { var x = String(t).split(":"); return (x.length > 1 ? x.slice(1).join(":") : t).trim(); }
   function q(lab, val, cls) { return '<div class="qcell"><div class="lab">' + lab + '</div><div class="t ' + cls + '">' + (val || "—") + '</div></div>'; }
@@ -382,7 +390,14 @@
       '<div><span class="t" style="color:var(--orange)">4 VERY LONG</span> off after tier 3 → CW joins at first in-game break</div>' +
       '<div class="muted" style="margin-top:8px">Clock math is plain seconds: 2:15:00 PM = 51,300 s past midnight. Subtract 95 s (1:35) → 51,205 s = 2:13:25 PM. Past midnight wraps around.</div></div>' +
       '<div class="row"><button class="btn sm ghost" data-resetbreaks>Reset breaks to defaults</button></div>' +
+      '<h2>CLOCK</h2><div class="panel small"><div id="syncStatus"></div>' +
+      '<div class="row" style="margin-top:10px"><button class="btn sm" data-sync>Sync clock now</button></div></div>' +
       '<h2>OFFLINE</h2><div class="panel small" id="offlineStatus">Checking…</div>';
+    var si = state.syncInfo;
+    setText("syncStatus", si
+      ? "✓ Synced to internet time ±" + (si.err / 1000).toFixed(2) + "s, " + agoText(si.at) + ". Your phone's clock was " +
+        (Math.abs(clockOffset) < 50 ? "right on time." : (Math.abs(clockOffset) / 1000).toFixed(2) + "s " + (clockOffset > 0 ? "slow" : "fast") + "; the app corrects for it, offline too.")
+      : "Not synced yet. It syncs on its own whenever you have a connection.");
     if ("serviceWorker" in navigator && navigator.serviceWorker.controller) setText("offlineStatus", "✓ Saved on this phone. Works with no signal: Rundown, Time Math, Schedule and Breaks all run offline.");
     else setText("offlineStatus", "Not saved for offline yet. Open the app once from your home screen with a connection, then it works with no signal.");
   }
@@ -446,6 +461,7 @@
       }
       return;
     }
+    if ("sync" in ds) { t.textContent = "Syncing…"; syncClock(true).then(function () { renderSettings(); }); return; }
     if ("resetbreaks" in ds) { var z1 = state.settings.entryZone, z2 = state.settings.displayZone; state.settings = Object.assign(defaults().settings, { entryZone: z1, displayZone: z2 }); save(); return renderSettings(); }
   });
 
@@ -486,8 +502,47 @@
   });
 
   // Live clock
-  function tick() { document.getElementById("clock").textContent = AT.fmtTime(nowSecsDisplay()); }
-  tick(); setInterval(tick, 1000);
+  // Live clock, redrawn right at the top of each (corrected) second
+  function tick() {
+    document.getElementById("clock").textContent = AT.fmtTime(nowSecsDisplay());
+    setTimeout(tick, 1000 - (((nowMs() % 1000) + 1000) % 1000) + 2);
+  }
+  tick();
+
+  /* Clock sync. Each request to the app's own server returns a Date header (whole seconds,
+     from NTP-synced servers). Request i bounds the offset: serverSecond - tReceived <= offset
+     <= serverSecond + 1000 - tSent. Staggering requests across the second and intersecting
+     the bounds narrows it to about one round trip, usually a few hundredths of a second. */
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  var syncing = false;
+  async function syncClock(force) {
+    if (syncing || !navigator.onLine) return;
+    var last = state.syncInfo && state.syncInfo.at;
+    if (!force && last && Date.now() - last < 10 * 60000) return;
+    syncing = true;
+    try {
+      var lo = -Infinity, hi = Infinity, n = 0;
+      for (var i = 0; i < 10; i++) {
+        if (i) await sleep(97 + Math.random() * 40);
+        var t0 = Date.now(), r;
+        try { r = await fetch("manifest.webmanifest?__time=" + t0 + "-" + i, { method: "HEAD", cache: "no-store" }); } catch (e) { continue; }
+        var t1 = Date.now();
+        var d = r.headers.get("date"), S = d ? Date.parse(d) : NaN;
+        if (isNaN(S) || t1 - t0 > 2000) continue;
+        lo = Math.max(lo, S - t1); hi = Math.min(hi, S + 1000 - t0); n++;
+      }
+      if (n >= 3 && lo <= hi) {
+        clockOffset = Math.round((lo + hi) / 2);
+        state.clockOffset = clockOffset;
+        state.syncInfo = { at: Date.now(), err: Math.round((hi - lo) / 2), n: n };
+        save();
+        if (state.tab === "settings") renderSettings();
+      }
+    } finally { syncing = false; }
+  }
+  setTimeout(function () { syncClock(false); }, 1500);
+  window.addEventListener("online", function () { syncClock(false); });
+  setInterval(function () { syncClock(false); }, 15 * 60000);
 
   render();
   loadMaster();
