@@ -32,6 +32,8 @@
   }
   if (!state.overrides || typeof state.overrides !== "object") state.overrides = {};
   var weekOffset = 0; // 0 = this week; resets every launch
+  var showFinished = false; // finished games are hidden unless asked for
+  var rundownNextEnd = null; // when the next visible game ends, so it drops off on its own
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -82,6 +84,10 @@
     return masterGames().concat(state.games.map(function (g) { return Object.assign({ zone: S().entryZone }, g, { src: "local" }); }));
   }
   function absStartOf(g) { var t = AT.parseTime(g.start); return t === null || !g.date ? null : AT.toAbs(g.date, t, g.zone || S().entryZone); }
+  function absEndOf(g) {
+    var a = absStartOf(g), e = AT.parseTime(g.end); if (a === null || e === null) return a;
+    var b = AT.toAbs(g.date, e, g.zone || S().entryZone); if (b <= a) b += 86400; return b;
+  }
   function weekRange() { var st = AT.weekStart(nowAbs(), weekOffset); return [st, st + 7 * 86400]; }
   function weekGames() {
     var r = weekRange();
@@ -161,8 +167,14 @@
     var h = wk + banner + '<div class="row" style="justify-content:space-between;margin:2px 2px 0">' +
       '<span class="small muted">Times in <b class="r">' + s.displayZone + '</b> · tap a game to unfold</span>' +
       '<span class="row"><button class="btn sm ghost" data-fold="open">Unfold all</button><button class="btn sm ghost" data-fold="close">Fold</button></span></div>';
+    var showAll = showFinished || weekOffset < 0;
+    var finished = items.filter(function (it) { return it.game.absEnd <= now; }).length;
+    rundownNextEnd = null;
+    items.forEach(function (it) { if (it.game.absEnd > now && (rundownNextEnd === null || it.game.absEnd < rundownNextEnd)) rundownNextEnd = it.game.absEnd; });
+    if (!showAll && finished === items.length) h += '<div class="empty">All of this week\'s CW games are done.<br>Next week starts Monday at 12:00 PM ET. Tap › to look ahead.</div>';
     var lastDay = null;
     items.forEach(function (it) {
+      if (!showAll && it.game.absEnd <= now) return; // already happened
       var g = it.game, dd = disp(g.absStart), inc = into[g.id], isNext = g.id === nextId;
       if (dd.dateKey !== lastDay) { h += '<div class="day">' + dd.dayLabel + '</div>'; lastDay = dd.dateKey; }
       var key = "in:" + g.id;
@@ -205,12 +217,15 @@
         h += '<div class="card' + (isNext ? ' next' : '') + '"><div style="padding:12px 14px 0">' + head + '</div></div>' + foot + '</div>';
       }
     });
+    if (!showAll) streams = streams.filter(function (g) { return absEndOf(g) > now; });
     if (streams.length) {
       h += '<div class="day">STREAMING ONLY · NOT ON CW</div>';
       streams.forEach(function (g) {
         h += '<div class="oncw"><span class="t">' + disp(g.absStart || absStartOf(g)).dayLabel + ' ' + tmShort(absStartOf(g)) + '</span><span>' + esc(g.title) + '</span></div>';
       });
     }
+    if (finished && weekOffset >= 0) h += '<div style="text-align:center;margin:14px 0"><button class="btn sm ghost" data-showfin>' +
+      (showFinished ? "Hide finished games" : "Show " + finished + " finished game" + (finished === 1 ? "" : "s")) + '</button></div>';
     view.innerHTML = h;
   }
   /* Slide call: the latest time to tell the conference, school and producers about a 5-minute tip slide.
@@ -341,7 +356,9 @@
       '<button class="btn sm red" data-addgame>+ Add game</button></div>';
     var sg = sortedGames(), z = s.entryZone;
     function absOf(g, f) { var t = AT.parseTime(g[f]); return t === null || !g.date ? null : AT.toAbs(g.date, t, z); }
+    var nowG = nowAbs(), finG = 0, showAllG = showFinished || weekOffset < 0;
     sg.forEach(function (g, i) {
+      if (!showAllG && absEndOf(g) <= nowG) { finG++; return; } // already happened
       var warn = "", nx = sg[i + 1];
       if (nx) {
         var a = absOf(g, "start"), b = absOf(g, "end"), c = absOf(nx, "start");
@@ -368,6 +385,9 @@
         '<button class="btn sm ghost" data-delgame>Delete</button></div></div>';
     });
     if (!sg.length) h += '<div class="empty">No games this week.</div>';
+    else if (finG === sg.length) h += '<div class="empty">All of this week\'s games are done.</div>';
+    if (finG || (showFinished && weekOffset >= 0)) h += '<div style="text-align:center;margin:6px 0 10px"><button class="btn sm ghost" data-showfin>' +
+      (showFinished ? "Hide finished games" : "Show " + finG + " finished game" + (finG === 1 ? "" : "s")) + '</button></div>';
     h += '<div class="row" style="gap:8px;margin-top:6px"><button class="btn sm ghost" data-undoweek>Undo my edits this week</button></div>' +
       '<div class="hint">Games come from the master schedule. Your edits, slides and added games stay on this phone and sit on top of it. “Slide” moves this game\'s on-air and end time, and the end of the game right before it on the CW, so the handoff stays connected. Master schedule updated ' + esc((state.master && state.master.updated) || "—") + '.</div>';
     view.innerHTML = h;
@@ -453,6 +473,7 @@
     var t = e.target.closest("button,[data-go]"); if (!t) return;
     var ds = t.dataset, c = state.calc;
     if (ds.go) return go(ds.go);
+    if ("showfin" in ds) { showFinished = !showFinished; return render(); }
     if (ds.week !== undefined) { weekOffset = ds.week === "0" ? 0 : weekOffset + (+ds.week); return render(); }
     if (ds.fold) { document.querySelectorAll("details.card").forEach(function (d) { d.open = ds.fold === "open"; openCards[d.dataset.card] = d.open; }); save(); return; }
     if (ds.mode) { c.mode = ds.mode; save(); return renderCalc(); }
@@ -580,6 +601,9 @@
   }
   function updateCalls() {
     var now = nowAbs();
+    if (state.tab === "rundown" && !showFinished && rundownNextEnd !== null && now >= rundownNextEnd) {
+      var y = window.scrollY; renderRundown(); window.scrollTo(0, y);
+    }
     document.querySelectorAll("[data-call]").forEach(function (el) {
       var at = +el.dataset.call, left = at - now, cd = el.querySelector(".cd");
       var st = left < 0 ? "passed" : left <= 600 ? "red" : left <= 1800 ? "amber" : "";
