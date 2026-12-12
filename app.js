@@ -84,11 +84,11 @@
     return masterGames().concat(state.games.map(function (g) { return Object.assign({ zone: S().entryZone }, g, { src: "local" }); }));
   }
   function absStartOf(g) { var t = AT.parseTime(g.start); return t === null || !g.date ? null : AT.toAbs(g.date, t, g.zone || S().entryZone); }
-  // A game stays up through the end of its day (in the display zone), and at least 2 hours past its scheduled end
+  // A game stays up until 2:00 AM PT the night after its day (PT), and never less than 2 hours past its scheduled end
   function hideAt(absStart, absEnd) {
-    var local = AT.fromAbs(absStart, S().displayZone).secs;
-    var midnight = absStart - local + 86400;
-    return Math.max(midnight, absEnd + 7200);
+    var local = AT.fromAbs(absStart, "PT").secs;
+    var twoAmPT = absStart - local + 86400 + 7200;
+    return Math.max(twoAmPT, absEnd + 7200);
   }
   function absEndOf(g) {
     var a = absStartOf(g), e = AT.parseTime(g.end); if (a === null || e === null) return a;
