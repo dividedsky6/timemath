@@ -81,6 +81,20 @@ details[open] .chev{transform:rotate(180deg)}
 .week{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;margin:2px 0 10px}
 .tag{display:inline-block;font:800 10px var(--mono);color:var(--orange);border:1px solid var(--orange);border-radius:5px;padding:2px 5px;margin-bottom:8px}
 .note{font-size:12px;color:var(--orange);margin-top:3px}
+.call{margin-top:6px;font-size:13px;padding:5px 8px;border-radius:8px;background:rgba(255,159,67,.1);border:1px solid rgba(255,159,67,.35);display:inline-block}
+.call .t{color:var(--orange)} .call .cd{font:700 12px var(--mono);color:var(--orange)}
+.call.amber{background:rgba(255,159,67,.22)} .call.red{background:rgba(255,107,107,.25);border-color:var(--red)} .call.red .t,.call.red .cd{color:var(--red)}
+.call.passed{opacity:.45} .call.passed .cd{color:var(--muted)}
+.callbanner{background:var(--panel);border:2px solid var(--orange);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.callbanner .lab{font:800 10.5px system-ui;letter-spacing:.08em;color:var(--orange)}
+.callbanner .bt{font-weight:800;font-size:17px;margin-top:2px}
+.callbanner .big2{font:800 22px var(--mono);font-variant-numeric:tabular-nums;color:var(--orange)}
+.callbanner.red{border-color:var(--red);animation:pulse 1s ease-in-out infinite} .callbanner.red .big2,.callbanner.red .lab{color:var(--red)}
+.callbanner.passed{opacity:.5;animation:none}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,107,107,.25)}}
+@media (prefers-reduced-motion:reduce){.callbanner.red{animation:none}}
+#toast{position:fixed;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:20;background:var(--orange);color:#111;border-radius:14px;padding:14px 16px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateY(-140%);transition:transform .25s}
+#toast.show{transform:none} #toast.urgent{background:var(--red)}
 .foot{padding:10px 14px 12px;border-top:1px solid var(--line);font-size:13.5px}
 .foot .lab{color:var(--muted);font-size:12.5px}
 .endcard{padding:11px 14px;display:flex;align-items:center;gap:10px}

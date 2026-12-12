@@ -6,7 +6,8 @@
   function defaults() {
     return {
       settings: { entryZone: "PT", displayZone: "PT", menTerm: 95, womenTerm: 105, otherTerm: 0,
-        appPretip: 90, pretipBreak: 180, tipAfter: 360, minBeforeTip: 60, minSegment: 30 },
+        appPretip: 90, pretipBreak: 180, tipAfter: 360, minBeforeTip: 60, minSegment: 30,
+        accNotice: 1200, otherNotice: 2400, noticeFrom: "tip" },
       v: 2,
       games: [],          // games you add yourself (on this phone only)
       overrides: {},      // your edits to master-schedule games, keyed by id
@@ -146,7 +147,18 @@
     var nextId = null;
     for (var i = 0; i < items.length; i++) { var gg = items[i].game; if (gg.absStart + s.tipAfter > now) { nextId = gg.id; break; } }
 
-    var h = wk + '<div class="row" style="justify-content:space-between;margin:2px 2px 0">' +
+    // Banner for the next slide call still ahead
+    var nextCall = null;
+    items.forEach(function (it) {
+      var inc0 = into[it.game.id], c = slideCall(it.game, inc0, s);
+      if (c && c.at > now - 60 && (!nextCall || c.at < nextCall.c.at)) nextCall = { c: c, g: it.game, from: inc0.from };
+    });
+    var banner = nextCall ? '<div class="callbanner" data-call="' + nextCall.c.at + '" data-cid="' + esc(nextCall.g.id) + '" data-name="' + esc(shortName(nextCall.g.title)) + '">' +
+      '<div class="lab">NEXT SLIDE CALL · ' + esc(nextCall.c.conf) + ' ' + Math.round(nextCall.c.lead / 60) + ' MIN NOTICE</div>' +
+      '<div class="bt">' + esc(shortName(nextCall.g.title)) + '</div>' +
+      '<div class="row" style="justify-content:space-between;align-items:baseline;margin-top:4px"><span>Notify conference, school & producers by <b class="t">' + tm(nextCall.c.at) + '</b></span><span class="cd big2"></span></div>' +
+      '<div class="lab" style="margin-top:4px">If ' + esc(shortName(nextCall.from.title)) + ' won\'t be off CW by ' + tm(nextCall.from.absEnd - AT.termFor(nextCall.from, s)) + ', slide the tip 5 min.</div></div>' : '';
+    var h = wk + banner + '<div class="row" style="justify-content:space-between;margin:2px 2px 0">' +
       '<span class="small muted">Times in <b class="r">' + s.displayZone + '</b> · tap a game to unfold</span>' +
       '<span class="row"><button class="btn sm ghost" data-fold="open">Unfold all</button><button class="btn sm ghost" data-fold="close">Fold</button></span></div>';
     var lastDay = null;
@@ -158,7 +170,8 @@
       var tipAbs = g.kind === "O" ? null : g.absStart + s.tipAfter;
       var head = '<div class="hd"><div class="title">' + tmShort(g.absStart) + ' · ' + esc(g.title) + (isNext ? '<span class="nextbadge">NEXT</span>' : '') +
         '<div class="from">' + (inc ? 'after ' + esc(inc.from.title) + ' · ' + esc(AT.kindLabel(inc.from, s)) : 'Clean start · nothing ahead of it on the CW') + '</div>' +
-        (g.note ? '<div class="note">' + esc(g.note) + '</div>' : '') + '</div>' +
+        (g.note ? '<div class="note">' + esc(g.note) + '</div>' : '') +
+        ((function () { var c = slideCall(g, inc, s); return c ? callLine(c, g) : ''; })()) + '</div>' +
         (tipAbs !== null ? '<span class="tipbadge">TIP ' + tm(tipAbs) + '</span>' : '');
       // footer: how this game gets off the CW
       var foot = '<div class="foot"><span class="lab">Ends ' + tmShort(g.absEnd) + ' · off CW on time by </span><span class="t y">' + tm(it.offOnTime) + '</span>' +
@@ -199,6 +212,20 @@
       });
     }
     view.innerHTML = h;
+  }
+  /* Slide call: the latest time to tell the conference, school and producers about a 5-minute tip slide.
+     Basketball games with a CW game ahead of them only. ACC: 20 min notice; everyone else: 40 (Breaks tab). */
+  function slideCall(g, inc, s) {
+    if (!inc || (g.kind !== "M" && g.kind !== "W")) return null;
+    var acc = /^ACC\b/.test(g.title);
+    var lead = acc ? s.accNotice : s.otherNotice;
+    var ref = s.noticeFrom === "air" ? g.absStart : g.absStart + s.tipAfter;
+    return { at: ref - lead, lead: lead, acc: acc, conf: acc ? "ACC" : (String(g.title).split(":")[0].replace(/\s*[MW]BB$/, "") || "Non-conf"), ref: ref };
+  }
+  function callLine(c, g) {
+    return '<div class="call" data-call="' + c.at + '" data-cid="' + esc(g.id) + '" data-name="' + esc(shortName(g.title)) + '">' +
+      '<span class="lab">SLIDE CALL by </span><span class="t">' + tm(c.at) + '</span>' +
+      '<span class="lab"> · ' + esc(c.conf) + ' ' + Math.round(c.lead / 60) + ' min notice</span> <span class="cd"></span></div>';
   }
   function weekHeader() {
     var r = weekRange(), a = AT.fromAbs(r[0], "ET"), b = AT.fromAbs(r[1] - 1, "ET");
@@ -390,6 +417,10 @@
       '<div><span class="t" style="color:var(--orange)">4 VERY LONG</span> off after tier 3 → CW joins at first in-game break</div>' +
       '<div class="muted" style="margin-top:8px">Clock math is plain seconds: 2:15:00 PM = 51,300 s past midnight. Subtract 95 s (1:35) → 51,205 s = 2:13:25 PM. Past midnight wraps around.</div></div>' +
       '<div class="row"><button class="btn sm ghost" data-resetbreaks>Reset breaks to defaults</button></div>' +
+      '<h2>SLIDE NOTICE</h2><div class="panel"><div class="grid3">' + f("accNotice", "ACC notice") + f("otherNotice", "Others notice") +
+      '<div><label class="f">Count back from</label><select data-nf>' + opt("tip", "Tip", s.noticeFrom) + opt("air", "On-air", s.noticeFrom) + '</select></div></div>' +
+      '<div class="small muted" style="margin-top:8px">Slide call = scheduled ' + (s.noticeFrom === "air" ? "on-air" : "tip") + ' − notice. Shown on every basketball game that follows another CW game. The app beeps and flashes 10 min before each call and again at the call while it\'s open.</div>' +
+      '<div class="row" style="margin-top:10px"><button class="btn sm" data-alerts>' + (alertsOn() ? "✓ Alerts on · test" : "Turn on alerts") + '</button></div></div>' +
       '<h2>CLOCK</h2><div class="panel small"><div id="syncStatus"></div>' +
       '<div class="row" style="margin-top:10px"><button class="btn sm" data-sync>Sync clock now</button></div></div>' +
       '<h2>OFFLINE</h2><div class="panel small" id="offlineStatus">Checking…</div>';
@@ -461,6 +492,7 @@
       }
       return;
     }
+    if ("alerts" in ds) { enableAlerts(true); setTimeout(renderSettings, 400); return; }
     if ("sync" in ds) { t.textContent = "Syncing…"; syncClock(true).then(function () { renderSettings(); }); return; }
     if ("resetbreaks" in ds) { var z1 = state.settings.entryZone, z2 = state.settings.displayZone; state.settings = Object.assign(defaults().settings, { entryZone: z1, displayZone: z2 }); save(); return renderSettings(); }
   });
@@ -498,6 +530,7 @@
       if (v === null || v < 0) { el.classList.add("bad"); return; }
       state.settings[el.dataset.s] = v; save(); return renderSettings();
     }
+    if (el.dataset.nf !== undefined) { state.settings.noticeFrom = el.value; save(); return renderSettings(); }
     if (el.dataset.z) { state.settings[el.dataset.z] = el.value; save(); render(); }
   });
 
@@ -505,7 +538,71 @@
   // Live clock, redrawn right at the top of each (corrected) second
   function tick() {
     document.getElementById("clock").textContent = AT.fmtTime(nowSecsDisplay());
+    updateCalls();
     setTimeout(tick, 1000 - (((nowMs() % 1000) + 1000) % 1000) + 2);
+  }
+  /* Slide-call countdowns and alerts */
+  if (!state.alerted || typeof state.alerted !== "object") state.alerted = {};
+  var audioCtx = null;
+  function alertsOn() { return !!state.alertsOn; }
+  function enableAlerts(test) {
+    state.alertsOn = true; save();
+    try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume && audioCtx.resume(); } catch (e) {}
+    try { if (window.Notification && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
+    if (test) fireAlert("Alerts are on", "You'll get a beep and a banner 10 min before each slide call, and at the call.", false);
+  }
+  // Browsers only allow sound after a tap: unlock on the first tap anywhere
+  document.addEventListener("touchend", function () { if (alertsOn() && !audioCtx) enableAlerts(false); }, { once: true });
+  document.addEventListener("click", function () { if (alertsOn() && !audioCtx) enableAlerts(false); }, { once: true });
+  function beep(times) {
+    if (!audioCtx) return;
+    try {
+      for (var i = 0; i < times; i++) {
+        var o = audioCtx.createOscillator(), gn = audioCtx.createGain(), t = audioCtx.currentTime + i * 0.35;
+        o.frequency.value = 880; o.connect(gn); gn.connect(audioCtx.destination);
+        gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(0.4, t + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+        o.start(t); o.stop(t + 0.3);
+      }
+    } catch (e) {}
+  }
+  function fireAlert(title, body, urgent) {
+    beep(urgent ? 3 : 2);
+    try { navigator.vibrate && navigator.vibrate(urgent ? [300, 150, 300, 150, 300] : [300, 150, 300]); } catch (e) {}
+    try {
+      if (window.Notification && Notification.permission === "granted" && navigator.serviceWorker && navigator.serviceWorker.controller)
+        navigator.serviceWorker.ready.then(function (r) { r.showNotification(title, { body: body, tag: title, icon: "icons/icon-192.png" }); });
+    } catch (e) {}
+    var t = document.getElementById("toast");
+    if (!t) { t = document.createElement("div"); t.id = "toast"; document.body.appendChild(t); t.addEventListener("click", function () { t.className = ""; }); }
+    t.innerHTML = '<b>' + esc(title) + '</b><div>' + esc(body) + '</div><div class="small" style="opacity:.7;margin-top:4px">Tap to dismiss</div>';
+    t.className = "show" + (urgent ? " urgent" : "");
+    clearTimeout(t._h); t._h = setTimeout(function () { t.className = ""; }, urgent ? 60000 : 20000);
+  }
+  function updateCalls() {
+    var now = nowAbs();
+    document.querySelectorAll("[data-call]").forEach(function (el) {
+      var at = +el.dataset.call, left = at - now, cd = el.querySelector(".cd");
+      var st = left < 0 ? "passed" : left <= 600 ? "red" : left <= 1800 ? "amber" : "";
+      el.classList.toggle("passed", st === "passed"); el.classList.toggle("red", st === "red"); el.classList.toggle("amber", st === "amber");
+      if (cd) cd.textContent = left < 0 ? "PASSED" : left < 6 * 3600 ? "in " + AT.fmtDur(left) : "";
+    });
+    // fire once per call at 10:00 left and at the call (any game this week, folded or not)
+    if (!alertsOn()) return;
+    var s = S();
+    var items = AT.rundown(weekGames().filter(function (g) { return !g.streaming; }), s);
+    items.forEach(function (it) {
+      if (!it.handoff) return;
+      var g = it.next, c = slideCall(g, { from: it.game }, s); if (!c) return;
+      var left = c.at - now, name = shortName(g.title);
+      if (left <= 600 && left > 540 && !state.alerted[g.id + ":10"]) {
+        state.alerted[g.id + ":10"] = 1; save();
+        fireAlert("Slide call in 10 min: " + name, "Notify " + c.conf + ", school & producers by " + tm(c.at) + " if " + shortName(it.game.title) + " is running long.", false);
+      }
+      if (left <= 0 && left > -60 && !state.alerted[g.id + ":0"]) {
+        state.alerted[g.id + ":0"] = 1; save();
+        fireAlert("SLIDE CALL NOW: " + name, "Last chance to give " + c.conf + " " + Math.round(c.lead / 60) + " min notice of a 5-min tip slide.", true);
+      }
+    });
   }
   tick();
 
