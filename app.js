@@ -33,7 +33,7 @@
   if (!state.overrides || typeof state.overrides !== "object") state.overrides = {};
   var weekOffset = 0; // 0 = this week; resets every launch
   var showFinished = false; // finished games are hidden unless asked for
-  var rundownNextEnd = null; // when the next visible game ends, so it drops off on its own
+  var rundownNextEnd = null; // when the next visible game's day is over, so it drops off on its own
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -84,6 +84,12 @@
     return masterGames().concat(state.games.map(function (g) { return Object.assign({ zone: S().entryZone }, g, { src: "local" }); }));
   }
   function absStartOf(g) { var t = AT.parseTime(g.start); return t === null || !g.date ? null : AT.toAbs(g.date, t, g.zone || S().entryZone); }
+  // A game stays up through the end of its day (in the display zone), and at least 2 hours past its scheduled end
+  function hideAt(absStart, absEnd) {
+    var local = AT.fromAbs(absStart, S().displayZone).secs;
+    var midnight = absStart - local + 86400;
+    return Math.max(midnight, absEnd + 7200);
+  }
   function absEndOf(g) {
     var a = absStartOf(g), e = AT.parseTime(g.end); if (a === null || e === null) return a;
     var b = AT.toAbs(g.date, e, g.zone || S().entryZone); if (b <= a) b += 86400; return b;
@@ -168,13 +174,14 @@
       '<span class="small muted">Times in <b class="r">' + s.displayZone + '</b> · tap a game to unfold</span>' +
       '<span class="row"><button class="btn sm ghost" data-fold="open">Unfold all</button><button class="btn sm ghost" data-fold="close">Fold</button></span></div>';
     var showAll = showFinished || weekOffset < 0;
-    var finished = items.filter(function (it) { return it.game.absEnd <= now; }).length;
+    var gone = function (g) { return hideAt(g.absStart, g.absEnd) <= now; };
+    var finished = items.filter(function (it) { return gone(it.game); }).length;
     rundownNextEnd = null;
-    items.forEach(function (it) { if (it.game.absEnd > now && (rundownNextEnd === null || it.game.absEnd < rundownNextEnd)) rundownNextEnd = it.game.absEnd; });
+    items.forEach(function (it) { var t = hideAt(it.game.absStart, it.game.absEnd); if (t > now && (rundownNextEnd === null || t < rundownNextEnd)) rundownNextEnd = t; });
     if (!showAll && finished === items.length) h += '<div class="empty">All of this week\'s CW games are done.<br>Next week starts Monday at 12:00 PM ET. Tap › to look ahead.</div>';
     var lastDay = null;
     items.forEach(function (it) {
-      if (!showAll && it.game.absEnd <= now) return; // already happened
+      if (!showAll && gone(it.game)) return; // day is over
       var g = it.game, dd = disp(g.absStart), inc = into[g.id], isNext = g.id === nextId;
       if (dd.dateKey !== lastDay) { h += '<div class="day">' + dd.dayLabel + '</div>'; lastDay = dd.dateKey; }
       var key = "in:" + g.id;
@@ -217,7 +224,7 @@
         h += '<div class="card' + (isNext ? ' next' : '') + '"><div style="padding:12px 14px 0">' + head + '</div></div>' + foot + '</div>';
       }
     });
-    if (!showAll) streams = streams.filter(function (g) { return absEndOf(g) > now; });
+    if (!showAll) streams = streams.filter(function (g) { return hideAt(absStartOf(g), absEndOf(g)) > now; });
     if (streams.length) {
       h += '<div class="day">STREAMING ONLY · NOT ON CW</div>';
       streams.forEach(function (g) {
@@ -358,7 +365,7 @@
     function absOf(g, f) { var t = AT.parseTime(g[f]); return t === null || !g.date ? null : AT.toAbs(g.date, t, z); }
     var nowG = nowAbs(), finG = 0, showAllG = showFinished || weekOffset < 0;
     sg.forEach(function (g, i) {
-      if (!showAllG && absEndOf(g) <= nowG) { finG++; return; } // already happened
+      if (!showAllG && hideAt(absStartOf(g), absEndOf(g)) <= nowG) { finG++; return; } // day is over
       var warn = "", nx = sg[i + 1];
       if (nx) {
         var a = absOf(g, "start"), b = absOf(g, "end"), c = absOf(nx, "start");
