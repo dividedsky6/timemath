@@ -123,12 +123,37 @@
     if (b !== null) g.end = AT.fmtTime(AT.fromAbs(b, z).secs, { short: true });
     g.zone = z;
   }
+  /* The old -5/+5 buttons moved a game's on-air and end times (and the end of the game before it).
+     Turn those edits into the tip-slide checkbox on the official window, so a slide is never counted twice. */
+  function fixLegacySlides() {
+    var m = state.master; if (!m || !Array.isArray(m.games) || state.legacySlidesFixed) return;
+    var mz = m.zone || "ET";
+    function ab(g, z) {
+      var st = AT.parseTime(g.start), en = AT.parseTime(g.end); if (st === null || en === null || !g.date) return null;
+      var a = AT.toAbs(g.date, st, z), b = AT.toAbs(g.date, en, z); if (b <= a) b += 86400; return [a, b];
+    }
+    m.games.forEach(function (mg) {
+      var o = state.overrides[mg.id]; if (!o || o.hidden) return;
+      var mo = ab(mg, mz), oo = ab(o, o.zone || mz); if (!mo || !oo) return;
+      var d = oo[0] - mo[0];
+      if (d === 0 || Math.abs(d) > 900 || d % 300 !== 0 || oo[1] - mo[1] !== d) return;
+      o.date = mg.date; o.start = mg.start; o.end = mg.end; o.zone = mz;
+      if (d > 0) o.tipSlide = true;
+      m.games.forEach(function (pg) { // the game before it on the CW had its end moved too
+        var po = state.overrides[pg.id]; if (!po || po.hidden) return;
+        var pm = ab(pg, mz), pp = ab(po, po.zone || mz); if (!pm || !pp) return;
+        if (Math.abs(pm[1] - mo[0]) < 1 && pp[1] - pm[1] === d && pp[0] === pm[0]) { po.date = pg.date; po.start = pg.start; po.end = pg.end; po.zone = mz; }
+      });
+    });
+    state.legacySlidesFixed = true; save();
+  }
   function loadMaster() {
     try {
       fetch("schedule.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
         if (!j || !Array.isArray(j.games)) return;
         var changed = JSON.stringify(j) !== JSON.stringify(state.master);
         state.master = j;
+        if (!state.legacySlidesFixed) { fixLegacySlides(); changed = true; }
         // tidy: forget edits to games that ended more than two weeks ago
         var cutoff = nowAbs() - 14 * 86400;
         Object.keys(state.overrides).forEach(function (id) {
@@ -188,10 +213,10 @@
       var open = openCards[key] !== undefined ? openCards[key] : isNext;
       var slid = g.tipSlide ? s.slideBy : 0;
       var tipAbs = g.kind === "O" ? null : g.absStart + s.tipAfter + slid;
-      var head = '<div class="hd"><div class="title">' + tmShort(g.absStart) + ' · ' + esc(g.title) + (isNext ? '<span class="nextbadge">NEXT</span>' : '') +
+      var head = '<div class="hd"><div class="title">' + tmShort(g.absStart + slid) + (slid ? ' <span class="was">(was ' + tmShort(g.absStart) + ')</span>' : '') + ' · ' + esc(g.title) + (isNext ? '<span class="nextbadge">NEXT</span>' : '') +
         '<div class="from">' + (inc ? 'after ' + esc(inc.from.title) + ' · ' + esc(AT.kindLabel(inc.from, s)) : 'Clean start · nothing ahead of it on the CW') + '</div>' +
         (g.note ? '<div class="note">' + esc(g.note) + '</div>' : '') +
-        (slid ? '<div class="slidmark">✓ TIP SLID +' + Math.round(slid / 60) + ' · was ' + tm(tipAbs - slid) + '</div>'
+        (slid ? '<div class="slidmark">✓ SLID +' + Math.round(slid / 60) + ' · on air ' + tmShort(g.absStart + slid) + ' · tip ' + tm(tipAbs) + '</div>'
           : ((function () { var c = slideCall(g, inc, s); return c ? callLine(c, g) : ''; })())) + '</div>' +
         (tipAbs !== null ? '<span class="tipbadge' + (slid ? ' slid' : '') + '">' + (slid ? 'SLID +' + Math.round(slid / 60) + '<br>' : '') + 'TIP ' + tm(tipAbs) + '</span>' : '');
       var slideBox = (g.kind === "M" || g.kind === "W") ? '<label class="cbx slidebox"><input type="checkbox" data-tipslide="' + esc(g.id) + '"' + (slid ? ' checked' : '') +
@@ -680,6 +705,7 @@
   window.addEventListener("online", function () { syncClock(false); });
   setInterval(function () { syncClock(false); }, 15 * 60000);
 
+  fixLegacySlides();
   render();
   loadMaster();
   // Roll over to the new week while the app is open (checks each minute)
