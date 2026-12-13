@@ -497,7 +497,7 @@
     document.getElementById("zonePill").textContent = S().displayZone;
     ({ rundown: renderRundown, calc: renderCalc, games: renderGames, settings: renderSettings })[state.tab]();
   }
-  function go(tab) { state.tab = tab; save(); render(); window.scrollTo(0, 0); }
+  function go(tab) { state.tab = tab; save(); render(); view.scrollTop = 0; }
 
   document.getElementById("tabs").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-tab]"); if (b) go(b.dataset.tab);
@@ -529,7 +529,7 @@
       var dflt = AT.fromAbs(weekRange()[0] + 86400 * 4, S().entryZone).dateKey;
       state.games.push({ id: uid(), zone: S().entryZone, date: last ? last.date : dflt, start: AT.fmtTime(st, { short: true }),
         end: AT.fmtTime(st + 7200, { short: true }), title: "", kind: "M" });
-      save(); renderGames(); window.scrollTo(0, document.body.scrollHeight); return;
+      save(); renderGames(); view.scrollTop = view.scrollHeight; return;
     }
     if (ds.slide && gid) { slideGame(gid, +ds.slide); save(); return renderGames(); }
     if ("delgame" in ds && gid) {
@@ -590,7 +590,7 @@
       if (v === null || v < 0) { el.classList.add("bad"); return; }
       state.settings[el.dataset.s] = v; save(); return renderSettings();
     }
-    if (el.dataset.tipslide) { var gt = editable(el.dataset.tipslide); if (gt) { gt.tipSlide = el.checked; save(); var y = window.scrollY; renderRundown(); window.scrollTo(0, y); } return; }
+    if (el.dataset.tipslide) { var gt = editable(el.dataset.tipslide); if (gt) { gt.tipSlide = el.checked; save(); var y = view.scrollTop; renderRundown(); view.scrollTop = y; } return; }
     if (el.dataset.nf !== undefined) { state.settings.noticeFrom = el.value; save(); return renderSettings(); }
     if (el.dataset.z) { state.settings[el.dataset.z] = el.value; save(); render(); }
   });
@@ -642,7 +642,7 @@
   function updateCalls() {
     var now = nowAbs();
     if (state.tab === "rundown" && !showFinished && rundownNextEnd !== null && now >= rundownNextEnd) {
-      var y = window.scrollY; renderRundown(); window.scrollTo(0, y);
+      var y = view.scrollTop; renderRundown(); view.scrollTop = y;
     }
     document.querySelectorAll("[data-call]").forEach(function (el) {
       var at = +el.dataset.call, left = at - now, cd = el.querySelector(".cd");
