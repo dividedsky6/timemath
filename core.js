@@ -160,7 +160,12 @@
       var item = { game: g, term: termFor(g, s), offOnTime: g.absEnd - termFor(g, s) };
       if (nx && Math.abs(nx.absStart - g.absEnd) < 1) {
         item.next = nx;
-        item.handoff = handoff(g, nx, s);
+        // Tip slid: the next game's tip and CW join move later; its own window and end stay put.
+        // The game ahead of it gets the extra time.
+        var slide = nx.tipSlide ? (s.slideBy || 300) : 0;
+        item.slide = slide;
+        item.handoff = handoff(g, slide ? Object.assign({}, nx, { absStart: nx.absStart + slide }) : nx, s);
+        item.offOnTime = nx.absStart + slide - termFor(g, s);
       } else if (nx) {
         item.gapTo = nx;
       }

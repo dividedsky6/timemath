@@ -1,6 +1,6 @@
 {
  "zone": "ET",
- "updated": "2026-12-11",
+ "updated": "2026-12-13",
  "source": "The CW 2026-27 Sports Broadcast Schedule (as of 12-7-26)",
  "notes": "Times are Eastern. kind: M = men's, W = women's, O = other. The app shows one week at a time, Monday 12:00 PM ET to the next Monday 12:00 PM ET.",
  "games": [
@@ -1819,20 +1819,19 @@
    "id": "2026-12-12-winthrop-utah-state",
    "date": "2026-12-12",
    "start": "10:00 PM",
-   "end": "12:05 AM",
+   "end": "12:00 AM",
    "title": "Pac-12 MBB: Winthrop @ Utah State",
-   "kind": "M",
-   "adjusted": true
+   "kind": "M"
   },
   {
    "id": "2026-12-13-jack-jones-classic-murray-state-vs-santa",
    "date": "2026-12-13",
-   "start": "12:05 AM",
-   "end": "2:05 AM",
+   "start": "12:00 AM",
+   "end": "2:00 AM",
    "title": "MBB: Jack Jones Classic: Murray State vs. Santa Clara University",
    "kind": "M",
-   "note": "Tip slid +5 (tentative)",
-   "adjusted": true
+   "adjusted": true,
+   "tipSlide": true
   },
   {
    "id": "2026-12-13-western-carolina-virginia",

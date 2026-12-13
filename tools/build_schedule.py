@@ -60,8 +60,7 @@ for b in blocks:
 # Known adjustments from the producer (not in the PDF)
 adj = {
   '2026-12-12-tlc-2026': dict(confirmed=True),
-  '2026-12-12-winthrop-utah-state': dict(end='12:05 AM'),
-  '2026-12-13-jack-jones-classic-murray-state-vs-santa': dict(start='12:05 AM', end='2:05 AM', note='Tip slid +5 (tentative)'),
+  '2026-12-13-jack-jones-classic-murray-state-vs-santa': dict(tipSlide=True),
 }
 for g in games:
     if g['id'] in adj: g.update(adj[g['id']]); g['adjusted'] = True

@@ -7,7 +7,7 @@
     return {
       settings: { entryZone: "PT", displayZone: "PT", menTerm: 95, womenTerm: 105, otherTerm: 0,
         appPretip: 90, pretipBreak: 180, tipAfter: 360, minBeforeTip: 60, minSegment: 30,
-        accNotice: 1200, otherNotice: 2400, noticeFrom: "tip" },
+        accNotice: 1200, otherNotice: 2400, noticeFrom: "tip", slideBy: 300 },
       v: 2,
       games: [],          // games you add yourself (on this phone only)
       overrides: {},      // your edits to master-schedule games, keyed by id
@@ -162,7 +162,7 @@
     // Banner for the next slide call still ahead
     var nextCall = null;
     items.forEach(function (it) {
-      var inc0 = into[it.game.id], c = slideCall(it.game, inc0, s);
+      var inc0 = into[it.game.id], c = it.game.tipSlide ? null : slideCall(it.game, inc0, s);
       if (c && c.at > now - 60 && (!nextCall || c.at < nextCall.c.at)) nextCall = { c: c, g: it.game, from: inc0.from };
     });
     var banner = nextCall ? '<div class="callbanner" data-call="' + nextCall.c.at + '" data-cid="' + esc(nextCall.g.id) + '" data-name="' + esc(shortName(nextCall.g.title)) + '">' +
@@ -186,14 +186,19 @@
       if (dd.dateKey !== lastDay) { h += '<div class="day">' + dd.dayLabel + '</div>'; lastDay = dd.dateKey; }
       var key = "in:" + g.id;
       var open = openCards[key] !== undefined ? openCards[key] : isNext;
-      var tipAbs = g.kind === "O" ? null : g.absStart + s.tipAfter;
+      var slid = g.tipSlide ? s.slideBy : 0;
+      var tipAbs = g.kind === "O" ? null : g.absStart + s.tipAfter + slid;
       var head = '<div class="hd"><div class="title">' + tmShort(g.absStart) + ' · ' + esc(g.title) + (isNext ? '<span class="nextbadge">NEXT</span>' : '') +
         '<div class="from">' + (inc ? 'after ' + esc(inc.from.title) + ' · ' + esc(AT.kindLabel(inc.from, s)) : 'Clean start · nothing ahead of it on the CW') + '</div>' +
         (g.note ? '<div class="note">' + esc(g.note) + '</div>' : '') +
-        ((function () { var c = slideCall(g, inc, s); return c ? callLine(c, g) : ''; })()) + '</div>' +
-        (tipAbs !== null ? '<span class="tipbadge">TIP ' + tm(tipAbs) + '</span>' : '');
+        (slid ? '<div class="slidmark">✓ TIP SLID +' + Math.round(slid / 60) + ' · was ' + tm(tipAbs - slid) + '</div>'
+          : ((function () { var c = slideCall(g, inc, s); return c ? callLine(c, g) : ''; })())) + '</div>' +
+        (tipAbs !== null ? '<span class="tipbadge' + (slid ? ' slid' : '') + '">' + (slid ? 'SLID +' + Math.round(slid / 60) + '<br>' : '') + 'TIP ' + tm(tipAbs) + '</span>' : '');
+      var slideBox = (g.kind === "M" || g.kind === "W") ? '<label class="cbx slidebox"><input type="checkbox" data-tipslide="' + esc(g.id) + '"' + (slid ? ' checked' : '') +
+        '> Tip slid +' + Math.round(s.slideBy / 60) + ' min</label>' : '';
       // footer: how this game gets off the CW
       var foot = '<div class="foot"><span class="lab">Ends ' + tmShort(g.absEnd) + ' · off CW on time by </span><span class="t y">' + tm(it.offOnTime) + '</span>' +
+        (it.slide ? '<span class="lab"> (+' + Math.round(it.slide / 60) + ' from next tip slide)</span>' : '') +
         '<span class="lab"> (' + esc(AT.kindLabel(g, s)) + ')</span><div class="lab" style="margin-top:2px">' +
         (it.next ? '➜ Hands off to ' + esc(it.next.title) + ' · see its card'
           : it.gapTo ? 'Next on CW: ' + esc(it.gapTo.title) + ' · ' + disp(it.gapTo.absStart).dayLabel + ' ' + tmShort(it.gapTo.absStart) + (it.gapTo.absStart - g.absEnd < 6 * 3600 ? ' (' + AT.fmtDur(it.gapTo.absStart - g.absEnd) + ' gap)' : '')
@@ -219,9 +224,10 @@
             '<span><span class="lab">Back </span><span class="t">' + tm(t.back) + '</span> <span class="lab">(' + AT.fmtDur(t.cushion) + ' before tip)</span></span>';
           h += '</div><div class="wh">' + esc(t.what) + '</div></div></div>';
         });
-        h += '</div>' + foot + '</details>';
+        h += '</div>' + (slideBox ? '<div class="slidewrap">' + slideBox + '</div>' : '') + foot + '</details>';
       } else {
-        h += '<div class="card' + (isNext ? ' next' : '') + '"><div style="padding:12px 14px 0">' + head + '</div></div>' + foot + '</div>';
+        h += '<div class="card' + (isNext ? ' next' : '') + '"><div style="padding:12px 14px 0">' + head + '</div></div>' +
+          (slideBox ? '<div class="slidewrap">' + slideBox + '</div>' : '') + foot + '</div>';
       }
     });
     if (!showAll) streams = streams.filter(function (g) { return hideAt(absStartOf(g), absEndOf(g)) > now; });
@@ -387,7 +393,7 @@
         '<div class="grid3" style="margin-top:8px"><div><label class="f">Type</label><select data-g="kind">' +
         opt("M", "Men's", g.kind) + opt("W", "Women's", g.kind) + opt("O", "Other", g.kind) + '</select></div>' +
         '<div><label class="f">Term override</label><input data-g="term" value="' + esc(g.term || "") + '" placeholder="' + AT.fmtDur(AT.termFor(Object.assign({}, g, { term: null }), s)) + '"></div>' +
-        '<div><label class="f">Slide on-air</label><div class="row" style="gap:4px"><button class="btn sm" data-slide="-300">−5</button><button class="btn sm" data-slide="300">+5</button></div></div></div>' +
+        '<div><label class="f">Tip slide</label>' + ((g.kind === "M" || g.kind === "W") ? '<label class="cbx" style="height:44px"><input type="checkbox" data-g="tipSlide"' + (g.tipSlide ? " checked" : "") + '> +' + Math.round(s.slideBy / 60) + ' min</label>' : '<div class="small muted" style="padding-top:12px">—</div>') + '</div></div>' +
         '<div class="row" style="justify-content:space-between;margin-top:10px"><label class="cbx"><input type="checkbox" data-g="confirmed"' + (g.confirmed ? " checked" : "") + '> Confirmed off on time</label>' +
         '<button class="btn sm ghost" data-delgame>Delete</button></div></div>';
     });
@@ -396,7 +402,7 @@
     if (finG || (showFinished && weekOffset >= 0)) h += '<div style="text-align:center;margin:6px 0 10px"><button class="btn sm ghost" data-showfin>' +
       (showFinished ? "Hide finished games" : "Show " + finG + " finished game" + (finG === 1 ? "" : "s")) + '</button></div>';
     h += '<div class="row" style="gap:8px;margin-top:6px"><button class="btn sm ghost" data-undoweek>Undo my edits this week</button></div>' +
-      '<div class="hint">Games come from the master schedule. Your edits, slides and added games stay on this phone and sit on top of it. “Slide” moves this game\'s on-air and end time, and the end of the game right before it on the CW, so the handoff stays connected. Master schedule updated ' + esc((state.master && state.master.updated) || "—") + '.</div>';
+      '<div class="hint">Games come from the master schedule. Your edits, slides and added games stay on this phone and sit on top of it. “Tip slide” moves this game\'s tip and CW join times later; its on-air window and off time stay the same, and the game ahead of it gets the extra time. Master schedule updated ' + esc((state.master && state.master.updated) || "—") + '.</div>';
     view.innerHTML = h;
   }
   function opt(v, l, cur) { return '<option value="' + v + '"' + (v === cur ? " selected" : "") + '>' + l + '</option>'; }
@@ -540,6 +546,7 @@
       var f = el.dataset.g;
       if (f === "start" || f === "end" || f === "date") toZone(g, S().entryZone);
       if (f === "confirmed") g.confirmed = el.checked;
+      else if (f === "tipSlide") g.tipSlide = el.checked;
       else if (f === "start" || f === "end") {
         var p = AT.parseTime(el.value);
         if (p === null) { el.classList.add("bad"); return; }
@@ -558,6 +565,7 @@
       if (v === null || v < 0) { el.classList.add("bad"); return; }
       state.settings[el.dataset.s] = v; save(); return renderSettings();
     }
+    if (el.dataset.tipslide) { var gt = editable(el.dataset.tipslide); if (gt) { gt.tipSlide = el.checked; save(); var y = window.scrollY; renderRundown(); window.scrollTo(0, y); } return; }
     if (el.dataset.nf !== undefined) { state.settings.noticeFrom = el.value; save(); return renderSettings(); }
     if (el.dataset.z) { state.settings[el.dataset.z] = el.value; save(); render(); }
   });
@@ -623,7 +631,7 @@
     var items = AT.rundown(weekGames().filter(function (g) { return !g.streaming; }), s);
     items.forEach(function (it) {
       if (!it.handoff) return;
-      var g = it.next, c = slideCall(g, { from: it.game }, s); if (!c) return;
+      var g = it.next, c = g.tipSlide ? null : slideCall(g, { from: it.game }, s); if (!c) return;
       var left = c.at - now, name = shortName(g.title);
       if (left <= 600 && left > 540 && !state.alerted[g.id + ":10"]) {
         state.alerted[g.id + ":10"] = 1; save();
