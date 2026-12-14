@@ -762,17 +762,15 @@
   setInterval(function () { syncClock(false); }, 15 * 60000);
 
   /* iPhone home-screen apps can report a viewport shorter than the screen (by about the status bar),
-     leaving a strip under the tab bar. When installed, size the app to the real screen height. */
+     leaving a strip under the tab bar. Don't resize anything (that can push the bar off screen):
+     color the strip like the tab bar and drop the bar's own bottom padding, so it reads as one flush bar. */
   function fitScreen() {
-    var b = document.body;
     var standalone = window.navigator.standalone === true ||
       (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
     var portrait = window.innerHeight >= window.innerWidth;
     var full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
     var gap = full - window.innerHeight;
-    // only a status-bar-sized gap; a bigger one is the keyboard, so leave it alone
-    if (standalone && gap > 1 && gap < 120) { b.style.bottom = "auto"; b.style.height = full + "px"; }
-    else { b.style.bottom = ""; b.style.height = ""; }
+    document.documentElement.classList.toggle("shortvp", standalone && gap > 1 && gap < 120);
   }
   fitScreen();
   window.addEventListener("resize", fitScreen);
