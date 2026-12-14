@@ -31,6 +31,7 @@
     state.v = 2;
   }
   if (!state.overrides || typeof state.overrides !== "object") state.overrides = {};
+  if (!state.covering || typeof state.covering !== "object") state.covering = {}; // games you're covering: id -> {rewatched, sent}
   var weekOffset = 0; // 0 = this week; resets every launch
   var showFinished = false; // finished games are hidden unless asked for
   var rundownNextEnd = null; // when the next visible game's day is over, so it drops off on its own
@@ -219,6 +220,9 @@
         (slid ? '<div class="slidmark">✓ SLID +' + Math.round(slid / 60) + ' · on air ' + tmShort(g.absStart + slid) + ' · tip ' + tm(tipAbs) + '</div>'
           : ((function () { var c = slideCall(g, inc, s); return c ? callLine(c, g) : ''; })())) + '</div>' +
         (tipAbs !== null ? '<span class="tipbadge' + (slid ? ' slid' : '') + '">' + (slid ? 'SLID +' + Math.round(slid / 60) + '<br>' : '') + 'TIP ' + tm(tipAbs) + '</span>' : '');
+      var cov = !!state.covering[g.id];
+      head = head.replace('<div class="from">', (cov ? '<span class="covtag">COVERING</span>' : '') + '<div class="from">');
+      var covBox = '<label class="cbx slidebox"><input type="checkbox" data-cover="' + esc(g.id) + '"' + (cov ? ' checked' : '') + '> Covering</label>';
       var slideBox = (g.kind === "M" || g.kind === "W") ? '<label class="cbx slidebox"><input type="checkbox" data-tipslide="' + esc(g.id) + '"' + (slid ? ' checked' : '') +
         '> Tip slid +' + Math.round(s.slideBy / 60) + ' min</label>' : '';
       // footer: how this game gets off the CW
@@ -249,10 +253,10 @@
             '<span><span class="lab">Back </span><span class="t">' + tm(t.back) + '</span> <span class="lab">(' + AT.fmtDur(t.cushion) + ' before tip)</span></span>';
           h += '</div><div class="wh">' + esc(t.what) + '</div></div></div>';
         });
-        h += '</div>' + (slideBox ? '<div class="slidewrap">' + slideBox + '</div>' : '') + foot + '</details>';
+        h += '</div><div class="slidewrap boxrow">' + slideBox + covBox + '</div>' + foot + '</details>';
       } else {
         h += '<div class="card' + (isNext ? ' next' : '') + '"><div style="padding:12px 14px 0">' + head + '</div></div>' +
-          (slideBox ? '<div class="slidewrap">' + slideBox + '</div>' : '') + foot + '</div>';
+          '<div class="slidewrap boxrow">' + slideBox + covBox + '</div>' + foot + '</div>';
       }
     });
     if (!showAll) streams = streams.filter(function (g) { return hideAt(absStartOf(g), absEndOf(g)) > now; });
@@ -419,7 +423,8 @@
         opt("M", "Men's", g.kind) + opt("W", "Women's", g.kind) + opt("O", "Other", g.kind) + '</select></div>' +
         '<div><label class="f">Term override</label><input data-g="term" value="' + esc(g.term || "") + '" placeholder="' + AT.fmtDur(AT.termFor(Object.assign({}, g, { term: null }), s)) + '"></div>' +
         '<div><label class="f">Tip slide</label>' + ((g.kind === "M" || g.kind === "W") ? '<label class="cbx" style="height:44px"><input type="checkbox" data-g="tipSlide"' + (g.tipSlide ? " checked" : "") + '> +' + Math.round(s.slideBy / 60) + ' min</label>' : '<div class="small muted" style="padding-top:12px">—</div>') + '</div></div>' +
-        '<div class="row" style="justify-content:space-between;margin-top:10px"><label class="cbx"><input type="checkbox" data-g="confirmed"' + (g.confirmed ? " checked" : "") + '> Confirmed off on time</label>' +
+        '<div class="row" style="justify-content:space-between;margin-top:10px"><span class="boxrow"><label class="cbx"><input type="checkbox" data-g="confirmed"' + (g.confirmed ? " checked" : "") + '> Confirmed off on time</label>' +
+        '<label class="cbx"><input type="checkbox" data-cover="' + esc(g.id) + '"' + (state.covering[g.id] ? " checked" : "") + '> Covering</label></span>' +
         '<button class="btn sm ghost" data-delgame>Delete</button></div></div>';
     });
     if (!sg.length) h += '<div class="empty">No games this week.</div>';
@@ -453,6 +458,40 @@
     if (en !== null) e.end = AT.fmtTime(en + delta, { short: true });
   }
   function shiftDate(d, n) { var p = d.split("-").map(Number); var x = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)); return x.toISOString().slice(0, 10); }
+
+  /* ---------------- MY GAMES (games to rewatch for announcer notes) ---------------- */
+  var showSent = false;
+  function renderMine() {
+    var s = S(), byId = {};
+    allGames().forEach(function (g) { byId[g.id] = g; });
+    var r = weekRange();
+    var list = Object.keys(state.covering).map(function (id) {
+      var g = byId[id]; if (!g) return null;
+      var c = state.covering[id], a = absStartOf(g);
+      return { g: g, c: c, a: a, thisWeek: a >= r[0] && a < r[1] };
+    }).filter(Boolean).sort(function (x, y) { return x.a - y.a; });
+    var todo = list.filter(function (x) { return !x.c.sent; });
+    var sent = list.filter(function (x) { return x.c.sent && (x.thisWeek || showSent); });
+    var sentOlder = list.filter(function (x) { return x.c.sent && !x.thisWeek; }).length;
+    var h = '<h2>MY GAMES · TO REWATCH</h2>';
+    if (!list.length) h += '<div class="empty">No games checked yet.<br><br>Tick <b>Covering</b> on a game in the Rundown (tap it to unfold) or on the Schedule tab, and it shows up here.<br><br><button class="btn" data-go="rundown">Go to Rundown</button></div>';
+    var card = function (x) {
+      var g = x.g, c = x.c, d = AT.fromAbs(x.a, s.displayZone);
+      return '<div class="panel mine' + (c.sent ? ' sent' : '') + '" data-mine="' + esc(g.id) + '">' +
+        '<div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="t small muted">' + d.dayLabel + ' · ' + AT.fmtTime(d.secs, { short: true }) + ' ' + s.displayZone + '</div>' +
+        '<div style="font-weight:700;font-size:15.5px;margin-top:2px">' + esc(g.title) + '</div></div>' +
+        '<button class="x" data-uncover="' + esc(g.id) + '" aria-label="Remove from My Games">×</button></div>' +
+        '<div class="boxrow" style="margin-top:10px">' +
+        '<label class="cbx"><input type="checkbox" data-mf="rewatched"' + (c.rewatched ? ' checked' : '') + '> Rewatched</label>' +
+        '<label class="cbx"><input type="checkbox" data-mf="sent"' + (c.sent ? ' checked' : '') + '> Notes sent</label></div>' +
+        '</div>';
+    };
+    if (todo.length) { h += '<div class="small muted" style="margin:0 4px 8px">' + todo.length + ' to do</div>'; todo.forEach(function (x) { h += card(x); }); }
+    else if (list.length) h += '<div class="empty" style="padding:20px">All caught up. Notes are sent for every game you covered.</div>';
+    if (sent.length) { h += '<h2>SENT</h2>'; sent.forEach(function (x) { h += card(x); }); }
+    if (sentOlder) h += '<div style="text-align:center;margin:10px 0"><button class="btn sm ghost" data-showsent>' + (showSent ? 'Hide older sent games' : 'Show ' + sentOlder + ' older sent game' + (sentOlder === 1 ? '' : 's')) + '</button></div>';
+    view.innerHTML = h;
+  }
 
   /* ---------------- BREAKS / SETTINGS ---------------- */
   function renderSettings() {
@@ -495,7 +534,7 @@
   function render() {
     document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === state.tab); });
     document.getElementById("zonePill").textContent = S().displayZone;
-    ({ rundown: renderRundown, calc: renderCalc, games: renderGames, settings: renderSettings })[state.tab]();
+    ({ rundown: renderRundown, calc: renderCalc, games: renderGames, mine: renderMine, settings: renderSettings })[state.tab]();
   }
   function go(tab) { state.tab = tab; save(); render(); view.scrollTop = 0; }
 
@@ -511,6 +550,10 @@
     var t = e.target.closest("button,[data-go]"); if (!t) return;
     var ds = t.dataset, c = state.calc;
     if (ds.go) return go(ds.go);
+    if (ds.uncover) {
+      delete state.covering[ds.uncover]; save(); return renderMine();
+    }
+    if ("showsent" in ds) { showSent = !showSent; return renderMine(); }
     if ("showfin" in ds) { showFinished = !showFinished; return render(); }
     if (ds.week !== undefined) { weekOffset = ds.week === "0" ? 0 : weekOffset + (+ds.week); return render(); }
     if (ds.fold) { document.querySelectorAll("details.card").forEach(function (d) { d.open = ds.fold === "open"; openCards[d.dataset.card] = d.open; }); save(); return; }
@@ -589,6 +632,19 @@
       var v = AT.parseDur(el.value);
       if (v === null || v < 0) { el.classList.add("bad"); return; }
       state.settings[el.dataset.s] = v; save(); return renderSettings();
+    }
+    if (el.dataset.cover) {
+      var cid = el.dataset.cover;
+      if (el.checked) state.covering[cid] = state.covering[cid] || { rewatched: false, sent: false };
+      else delete state.covering[cid];
+      save(); var yy = view.scrollTop; render(); view.scrollTop = yy; return;
+    }
+    var mc = el.closest("[data-mine]");
+    if (mc && el.dataset.mf) {
+      var rec = state.covering[mc.dataset.mine]; if (!rec) return;
+      rec[el.dataset.mf] = el.type === "checkbox" ? el.checked : el.value; save();
+      if (el.dataset.mf === "sent") { var y2 = view.scrollTop; renderMine(); view.scrollTop = y2; }
+      return;
     }
     if (el.dataset.tipslide) { var gt = editable(el.dataset.tipslide); if (gt) { gt.tipSlide = el.checked; save(); var y = view.scrollTop; renderRundown(); view.scrollTop = y; } return; }
     if (el.dataset.nf !== undefined) { state.settings.noticeFrom = el.value; save(); return renderSettings(); }

@@ -36,7 +36,7 @@ header h1 span{color:var(--red)}
 main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px max(12px,calc((100% - 720px)/2)) 24px}
 nav.tabs{position:relative;flex:none;z-index:5;display:flex;background:rgba(19,26,37,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
-nav.tabs button{flex:1;background:none;border:0;color:var(--muted);padding:10px 0 12px;font:600 12px system-ui;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button{flex:1;min-width:0;background:none;border:0;color:var(--muted);padding:10px 0 12px;font:600 12px system-ui;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav.tabs button svg{width:22px;height:22px}
 nav.tabs button.on{color:var(--text)}
 nav.tabs button.on svg{color:var(--red)}
@@ -103,6 +103,9 @@ details[open] .chev{transform:rotate(180deg)}
 .was{font-size:12px;color:var(--muted);font-weight:600}
 .slidewrap{padding:10px 14px;border-top:1px solid var(--line)}
 .slidebox{font-weight:700}
+.covtag{display:inline-block;margin-top:6px;font:800 11px var(--mono);color:#111;background:var(--blue);padding:3px 7px;border-radius:6px}
+.boxrow{display:flex;flex-wrap:wrap;gap:6px 18px}
+.mine{border-left:3px solid var(--blue)} .mine.sent{border-left-color:var(--green);opacity:.75}
 .foot{padding:10px 14px 12px;border-top:1px solid var(--line);font-size:13.5px}
 .foot .lab{color:var(--muted);font-size:12.5px}
 .endcard{padding:11px 14px;display:flex;align-items:center;gap:10px}
@@ -151,6 +154,7 @@ input.bad{border-color:var(--red)}
   <button data-tab="rundown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Rundown</button>
   <button data-tab="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Time Math</button>
   <button data-tab="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Schedule</button>
+  <button data-tab="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg>My Games</button>
   <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Breaks</button>
 </nav>
 <script src="core.js"></script>
