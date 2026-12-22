@@ -220,6 +220,8 @@
         (slid ? '<div class="slidmark">✓ SLID +' + Math.round(slid / 60) + ' · on air ' + tmShort(g.absStart + slid) + ' · tip ' + tm(tipAbs) + '</div>'
           : ((function () { var c = slideCall(g, inc, s); return c ? callLine(c, g) : ''; })())) + '</div>' +
         (tipAbs !== null ? '<span class="tipbadge' + (slid ? ' slid' : '') + '">' + (slid ? 'SLID +' + Math.round(slid / 60) + '<br>' : '') + 'TIP ' + tm(tipAbs) + '</span>' : '');
+      var sl = scoreLine(g);
+      if (sl) head = head.replace('<div class="from">', sl + '<div class="from">');
       var cov = !!state.covering[g.id];
       head = head.replace('<div class="from">', (cov ? '<span class="covtag">COVERING</span>' : '') + '<div class="from">');
       var covBox = '<label class="cbx slidebox"><input type="checkbox" data-cover="' + esc(g.id) + '"' + (cov ? ' checked' : '') + '> Covering</label>';
@@ -481,6 +483,7 @@
         '<div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="t small muted">' + d.dayLabel + ' · ' + AT.fmtTime(d.secs, { short: true }) + ' ' + s.displayZone + '</div>' +
         '<div style="font-weight:700;font-size:15.5px;margin-top:2px">' + esc(g.title) + '</div></div>' +
         '<button class="x" data-uncover="' + esc(g.id) + '" aria-label="Remove from My Games">×</button></div>' +
+        scoreLine(g) +
         '<div class="boxrow" style="margin-top:10px">' +
         '<label class="cbx"><input type="checkbox" data-mf="rewatched"' + (c.rewatched ? ' checked' : '') + '> Rewatched</label>' +
         '<label class="cbx"><input type="checkbox" data-mf="sent"' + (c.sent ? ' checked' : '') + '> Notes sent</label></div>' +
@@ -518,6 +521,10 @@
       '<div><label class="f">Count back from</label><select data-nf>' + opt("tip", "Tip", s.noticeFrom) + opt("air", "On-air", s.noticeFrom) + '</select></div></div>' +
       '<div class="small muted" style="margin-top:8px">Slide call = scheduled ' + (s.noticeFrom === "air" ? "on-air" : "tip") + ' − notice. Shown on every basketball game that follows another CW game. The app beeps and flashes 10 min before each call and again at the call while it\'s open.</div>' +
       '<div class="row" style="margin-top:10px"><button class="btn sm" data-alerts>' + (alertsOn() ? "✓ Alerts on · test" : "Turn on alerts") + '</button></div></div>' +
+      '<h2>SCORES</h2><div class="panel small">' + (scoreStatus.ok === null ? "Scores come from ESPN's scoreboard feed. They load when a game is on or has finished."
+        : scoreStatus.ok ? "✓ Connected to ESPN scores, updated " + agoText(scoreStatus.at) + "."
+        : "Couldn't reach ESPN scores (" + esc(scoreStatus.err) + "). Saved finals still show.") +
+      '<div class="row" style="margin-top:10px"><button class="btn sm" data-scores>Refresh scores now</button></div></div>' +
       '<h2>CLOCK</h2><div class="panel small"><div id="syncStatus"></div>' +
       '<div class="row" style="margin-top:10px"><button class="btn sm" data-sync>Sync clock now</button></div></div>' +
       '<h2>OFFLINE</h2><div class="panel small" id="offlineStatus">Checking…</div>';
@@ -595,6 +602,7 @@
       return;
     }
     if ("alerts" in ds) { enableAlerts(true); setTimeout(renderSettings, 400); return; }
+    if ("scores" in ds) { t.textContent = "Refreshing…"; refreshScores(true).then(function () { renderSettings(); }); return; }
     if ("sync" in ds) { t.textContent = "Syncing…"; syncClock(true).then(function () { renderSettings(); }); return; }
     if ("resetbreaks" in ds) { var z1 = state.settings.entryZone, z2 = state.settings.displayZone; state.settings = Object.assign(defaults().settings, { entryZone: z1, displayZone: z2 }); save(); return renderSettings(); }
   });
@@ -757,6 +765,129 @@
       }
     } finally { syncing = false; }
   }
+  /* ---------------- SCORES (ESPN's public scoreboard feed) ----------------
+     The same JSON feed ESPN's own apps use; no key. Undocumented, so it can change without notice.
+     Each game is found by date + team name. Finals are saved on the phone; live games refresh
+     every 30 s while the app is open. */
+  if (!state.scores || typeof state.scores !== "object") state.scores = {};
+  var scoreStatus = { ok: null, at: null, err: "" };
+  function leagueFor(g) {
+    var t = String(g.title || "");
+    if (/countdown/i.test(t) || g.streaming) return null;
+    if (/\bWBB\b/.test(t) || (g.kind === "W" && /basketball|WBB/i.test(t))) return "basketball/womens-college-basketball";
+    if (g.kind === "W") return "basketball/womens-college-basketball";
+    if (g.kind === "M") return "basketball/mens-college-basketball";
+    if (/football|bowl/i.test(t) && /( @ | vs\.? )/.test(t)) return "football/college-football";
+    return null;
+  }
+  function teamsOf(g) {
+    var t = String(g.title || ""); t = t.slice(t.lastIndexOf(":") + 1);
+    var p = t.split(/\s+(?:@|vs\.?)\s+/i);
+    return p.length === 2 ? p.map(function (x) { return x.replace(/^#\d+\s*/, "").replace(/\(streaming\)/i, "").trim(); }) : null;
+  }
+  function nameKeys(n) {
+    var base = String(n || "").toLowerCase().replace(/[‘’'`]/g, "").replace(/&/g, "and");
+    var a = base.replace(/\bst\.?(?=\s|$)/g, "state"), b = base.replace(/\bstate\b/g, "st");
+    return [base, a, b].map(function (x) { return x.replace(/[^a-z0-9]/g, ""); });
+  }
+  function teamMatches(ours, c) {
+    var mine = nameKeys(ours), team = c.team || {};
+    var theirs = [].concat(nameKeys(team.location), nameKeys(team.shortDisplayName), nameKeys(team.displayName), nameKeys(team.name && team.location ? team.location : ""));
+    return mine.some(function (k) { return k && theirs.indexOf(k) >= 0; });
+  }
+  var boardCache = {};
+  function fetchBoard(league, ymd) {
+    var key = league + "|" + ymd, c = boardCache[key];
+    if (c && Date.now() - c.t < 25000) return c.p;
+    var url = "https://site.api.espn.com/apis/site/v2/sports/" + league + "/scoreboard?dates=" + ymd + "&limit=500" +
+      (league.indexOf("football") >= 0 ? "&groups=80" : "&groups=50");
+    var p = fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) { return j.events || []; });
+    boardCache[key] = { t: Date.now(), p: p };
+    p.catch(function () { delete boardCache[key]; });
+    return p;
+  }
+  function etDays(g) {
+    var a = absStartOf(g), d = AT.fromAbs(a, "ET"), out = [d.dateKey.replace(/-/g, "")];
+    if (d.secs < 5 * 3600) out.push(AT.fromAbs(a - 86400, "ET").dateKey.replace(/-/g, ""));
+    return out;
+  }
+  function pickEvent(g, events) {
+    var tm = teamsOf(g); if (!tm) return null;
+    var best = null, bestScore = 0;
+    events.forEach(function (ev) {
+      var comp = (ev.competitions || [])[0]; if (!comp) return;
+      var cs = comp.competitors || [], sc = 0;
+      tm.forEach(function (ours) { if (cs.some(function (c) { return teamMatches(ours, c); })) sc++; });
+      if (sc > bestScore) { bestScore = sc; best = ev; }
+    });
+    return best; // a team plays once a day, so one matching team is enough
+  }
+  function toScore(ev) {
+    var comp = ev.competitions[0], st = (comp.status || ev.status || {}), ty = st.type || {};
+    var side = function (ha) {
+      var c = (comp.competitors || []).find(function (x) { return x.homeAway === ha; }) || {};
+      return { ab: (c.team || {}).abbreviation || "", sc: c.score != null ? String(c.score) : "" };
+    };
+    return { eid: ev.id, st: ty.state || "pre", det: ty.shortDetail || ty.detail || "", clk: st.displayClock || "", per: st.period || 0,
+      a: side("away"), h: side("home"), t: Date.now() };
+  }
+  function scoreTargets() {
+    var now = nowAbs(), r = weekRange(), live = [], once = [];
+    allGames().forEach(function (g) {
+      var lg = leagueFor(g); if (!lg) return;
+      var a = absStartOf(g), e = absEndOf(g); if (a === null) return;
+      var sv = state.scores[g.id];
+      if (sv && sv.st === "post") return;                 // final already saved
+      var noMatchRecently = sv && sv.st === "nomatch" && Date.now() - sv.t < 6 * 3600000;
+      if (now >= a - 600 && now <= e + 4 * 3600) live.push(g);
+      else if (!noMatchRecently && now > e && (state.covering[g.id] || (a >= r[0] - 7 * 86400 && a < r[1]))) once.push(g); // finished, no final yet
+    });
+    return { live: live, once: once };
+  }
+  var scoresBusy = false, lastOnce = 0;
+  async function refreshScores(force) {
+    if (scoresBusy || !navigator.onLine) return;
+    var tg = scoreTargets(), list = tg.live.slice();
+    if (force || Date.now() - lastOnce > 10 * 60000) { list = list.concat(tg.once); lastOnce = Date.now(); }
+    if (!list.length) return;
+    scoresBusy = true;
+    var changed = false;
+    try {
+      for (var i = 0; i < list.length; i++) {
+        var g = list[i], lg = leagueFor(g), days = etDays(g), ev = null;
+        for (var k = 0; k < days.length && !ev; k++) ev = pickEvent(g, await fetchBoard(lg, days[k]));
+        if (!ev) { if (!(state.scores[g.id] && state.scores[g.id].st)) state.scores[g.id] = { st: "nomatch", t: Date.now() }; continue; }
+        var sNew = toScore(ev), old = state.scores[g.id];
+        if (!old || old.st !== sNew.st || old.det !== sNew.det || old.a.sc !== sNew.a.sc || old.h.sc !== sNew.h.sc) changed = true;
+        state.scores[g.id] = sNew;
+      }
+      scoreStatus = { ok: true, at: Date.now(), err: "" };
+    } catch (e) {
+      scoreStatus = { ok: false, at: Date.now(), err: String(e && e.message || e) };
+    } finally { scoresBusy = false; }
+    save();
+    if (changed && (state.tab === "rundown" || state.tab === "mine")) { var y = view.scrollTop; render(); view.scrollTop = y; }
+    if (state.tab === "settings") renderSettings();
+  }
+  function scoreLine(g) {
+    var v = state.scores[g.id]; if (!v || v.st === "pre" || v.st === "nomatch" || !v.a) return "";
+    var txt = esc(v.a.ab) + " " + esc(v.a.sc) + " – " + esc(v.h.ab) + " " + esc(v.h.sc);
+    if (v.st === "post") return '<div class="score final"><span class="pill">FINAL</span> ' + txt + (/OT/.test(v.det) ? ' <span class="lab">' + esc(v.det.replace(/^Final\/?/, "")) + '</span>' : '') + '</div>';
+    var age = Math.round((Date.now() - v.t) / 1000);
+    return '<div class="score live"><span class="pill">LIVE</span> ' + txt + ' <span class="lab">· ' + esc(v.det) + (age > 90 ? ' · ' + Math.round(age / 60) + ' min ago' : '') + '</span></div>';
+  }
+  // poll: 30 s while a game is in its window and the app is on screen; otherwise check every few minutes
+  setTimeout(function () { refreshScores(true); }, 2500);
+  setInterval(function () {
+    if (document.hidden) return;
+    var tg = scoreTargets();
+    if (tg.live.length) refreshScores(false);
+  }, 30000);
+  setInterval(function () { if (!document.hidden) refreshScores(false); }, 5 * 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshScores(false); });
+  window.addEventListener("online", function () { refreshScores(true); });
+
   setTimeout(function () { syncClock(false); }, 1500);
   window.addEventListener("online", function () { syncClock(false); });
   setInterval(function () { syncClock(false); }, 15 * 60000);
