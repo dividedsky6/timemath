@@ -177,7 +177,7 @@
     var streams = wkAll.filter(function (g) { return g.streaming; });
     var items = AT.rundown(wkAll.filter(function (g) { return !g.streaming; }), s);
     var wk = weekHeader();
-    if (!items.length) { view.innerHTML = wk + '<div class="empty">No CW games this week' + (state.master ? '' : ' yet. The schedule downloads the first time you open the app with a connection') + '.<br><br><button class="btn" data-go="games">Add a game</button></div>'; return; }
+    if (!items.length && !streams.length) { view.innerHTML = wk + '<div class="empty">No CW games this week' + (state.master ? '' : ' yet. The schedule downloads the first time you open the app with a connection') + '.<br><br><button class="btn" data-go="games">Add a game</button></div>'; return; }
     var now = nowAbs();
     // Handoffs keyed by the INCOMING game, so each game's card holds its own options
     var into = {};
@@ -201,13 +201,30 @@
       '<span class="row"><button class="btn sm ghost" data-fold="open">Unfold all</button><button class="btn sm ghost" data-fold="close">Fold</button></span></div>';
     var showAll = showFinished || weekOffset < 0;
     var gone = function (g) { return hideAt(g.absStart, g.absEnd) <= now; };
-    var finished = items.filter(function (it) { return gone(it.game); }).length;
+    var finished = items.filter(function (it) { return gone(it.game); }).length +
+      streams.filter(function (g) { return gone({ absStart: absStartOf(g), absEnd: absEndOf(g) }); }).length;
     rundownNextEnd = null;
     items.forEach(function (it) { var t = hideAt(it.game.absStart, it.game.absEnd); if (t > now && (rundownNextEnd === null || t < rundownNextEnd)) rundownNextEnd = t; });
-    if (!showAll && finished === items.length) h += '<div class="empty">All of this week\'s CW games are done.<br>Next week starts Monday at 12:00 PM ET. Tap › to look ahead.</div>';
+    if (!showAll && finished === items.length + streams.length) h += '<div class="empty">All of this week\'s CW games are done.<br>Next week starts Monday at 12:00 PM ET. Tap › to look ahead.</div>';
+    // Streaming-only games: full cards in time order, but never part of a CW handoff
+    var shown = items.concat(streams.map(function (g) {
+      return { stream: true, game: Object.assign({}, g, { absStart: absStartOf(g), absEnd: absEndOf(g) }) };
+    })).sort(function (x, y) { return x.game.absStart - y.game.absStart; });
     var lastDay = null;
-    items.forEach(function (it) {
+    shown.forEach(function (it) {
       if (!showAll && gone(it.game)) return; // day is over
+      if (it.stream) {
+        var sg0 = it.game, sd = disp(sg0.absStart), scov = !!state.covering[sg0.id];
+        if (sd.dateKey !== lastDay) { h += '<div class="day">' + sd.dayLabel + '</div>'; lastDay = sd.dateKey; }
+        var stip = (sg0.kind === "M" || sg0.kind === "W") ? sg0.absStart + s.tipAfter : null;
+        h += '<div class="card stream"><div style="padding:12px 14px 0"><div class="hd"><div class="title">' + tmShort(sg0.absStart) + ' · ' + esc(sg0.title) +
+          '<div><span class="streamtag">STREAMING · NOT ON CW</span>' + (scov ? ' <span class="covtag">COVERING</span>' : '') + '</div>' + scoreLine(sg0) +
+          (sg0.note ? '<div class="note">' + esc(sg0.note) + '</div>' : '') + '</div>' +
+          (stip !== null ? '<span class="tipbadge">TIP ' + tm(stip) + '</span>' : '') + '</div></div>' +
+          '<div class="slidewrap boxrow"><label class="cbx slidebox"><input type="checkbox" data-cover="' + esc(sg0.id) + '"' + (scov ? ' checked' : '') + '> Covering</label></div>' +
+          '<div class="foot"><span class="lab">Ends ' + tmShort(sg0.absEnd) + ' · streaming only, no CW handoff</span></div></div>';
+        return;
+      }
       var g = it.game, dd = disp(g.absStart), inc = into[g.id], isNext = g.id === nextId;
       if (dd.dateKey !== lastDay) { h += '<div class="day">' + dd.dayLabel + '</div>'; lastDay = dd.dateKey; }
       var key = "in:" + g.id;
@@ -261,13 +278,6 @@
           '<div class="slidewrap boxrow">' + slideBox + covBox + '</div>' + foot + '</div>';
       }
     });
-    if (!showAll) streams = streams.filter(function (g) { return hideAt(absStartOf(g), absEndOf(g)) > now; });
-    if (streams.length) {
-      h += '<div class="day">STREAMING ONLY · NOT ON CW</div>';
-      streams.forEach(function (g) {
-        h += '<div class="oncw"><span class="t">' + disp(g.absStart || absStartOf(g)).dayLabel + ' ' + tmShort(absStartOf(g)) + '</span><span>' + esc(g.title) + '</span></div>';
-      });
-    }
     if (finished && weekOffset >= 0) h += '<div style="text-align:center;margin:14px 0"><button class="btn sm ghost" data-showfin>' +
       (showFinished ? "Hide finished games" : "Show " + finished + " finished game" + (finished === 1 ? "" : "s")) + '</button></div>';
     view.innerHTML = h;
@@ -773,7 +783,8 @@
   var scoreStatus = { ok: null, at: null, err: "" };
   function leagueFor(g) {
     var t = String(g.title || "");
-    if (/countdown/i.test(t) || g.streaming) return null;
+    if (/countdown/i.test(t)) return null;
+    if (/^NASCAR/.test(t)) return /qualifying/i.test(t) ? null : "racing/nascar-secondary"; // O'Reilly Auto Parts Series
     if (/\bWBB\b/.test(t) || (g.kind === "W" && /basketball|WBB/i.test(t))) return "basketball/womens-college-basketball";
     if (g.kind === "W") return "basketball/womens-college-basketball";
     if (g.kind === "M") return "basketball/mens-college-basketball";
@@ -800,7 +811,7 @@
     var key = league + "|" + ymd, c = boardCache[key];
     if (c && Date.now() - c.t < 25000) return c.p;
     var url = "https://site.api.espn.com/apis/site/v2/sports/" + league + "/scoreboard?dates=" + ymd + "&limit=500" +
-      (league.indexOf("football") >= 0 ? "&groups=80" : "&groups=50");
+      (league.indexOf("football") >= 0 ? "&groups=80" : league.indexOf("racing") >= 0 ? "" : "&groups=50");
     var p = fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (j) { return j.events || []; });
     boardCache[key] = { t: Date.now(), p: p };
@@ -813,6 +824,7 @@
     return out;
   }
   function pickEvent(g, events) {
+    if (/^racing/.test(leagueFor(g))) return events[0] || null; // one O'Reilly race per date
     var tm = teamsOf(g); if (!tm) return null;
     var best = null, bestScore = 0;
     events.forEach(function (ev) {
@@ -825,6 +837,15 @@
   }
   function toScore(ev) {
     var comp = ev.competitions[0], st = (comp.status || ev.status || {}), ty = st.type || {};
+    if (!comp.competitors || /racing/.test((ev.links || [{}])[0].href || "") || ev.name && /NASCAR/i.test(ev.name)) {
+      // race: winner (or current leader) from the finishing order, when ESPN lists it
+      var es = ev.status || st, et = es.type || ty, field = [];
+      (ev.competitions || []).forEach(function (c) { if (c.competitors && c.competitors.length > field.length) field = c.competitors; });
+      var lead = field.find(function (c) { return c.winner; }) || field.slice().sort(function (a, b) { return (a.order || 99) - (b.order || 99); })[0];
+      var nm = lead ? ((lead.athlete || {}).displayName || (lead.athlete || {}).shortName || "") : "";
+      return { race: true, eid: ev.id, st: et.state || "pre", det: et.shortDetail || et.detail || "", lead: nm,
+        num: lead && lead.vehicle ? lead.vehicle.number || "" : "", t: Date.now() };
+    }
     var side = function (ha) {
       var c = (comp.competitors || []).find(function (x) { return x.homeAway === ha; }) || {};
       return { ab: (c.team || {}).abbreviation || "", sc: c.score != null ? String(c.score) : "" };
@@ -838,7 +859,7 @@
       var lg = leagueFor(g); if (!lg) return;
       var a = absStartOf(g), e = absEndOf(g); if (a === null) return;
       var sv = state.scores[g.id];
-      if (sv && sv.st === "post") return;                 // final already saved
+      if (sv && sv.st === "post" && !(sv.race && !sv.lead && Date.now() - sv.t > 30 * 60000)) return; // final already saved
       var noMatchRecently = sv && sv.st === "nomatch" && Date.now() - sv.t < 6 * 3600000;
       if (now >= a - 600 && now <= e + 4 * 3600) live.push(g);
       else if (!noMatchRecently && now > e && (state.covering[g.id] || (a >= r[0] - 7 * 86400 && a < r[1]))) once.push(g); // finished, no final yet
@@ -859,7 +880,7 @@
         for (var k = 0; k < days.length && !ev; k++) ev = pickEvent(g, await fetchBoard(lg, days[k]));
         if (!ev) { if (!(state.scores[g.id] && state.scores[g.id].st)) state.scores[g.id] = { st: "nomatch", t: Date.now() }; continue; }
         var sNew = toScore(ev), old = state.scores[g.id];
-        if (!old || old.st !== sNew.st || old.det !== sNew.det || old.a.sc !== sNew.a.sc || old.h.sc !== sNew.h.sc) changed = true;
+        if (!old || JSON.stringify(Object.assign({}, old, { t: 0 })) !== JSON.stringify(Object.assign({}, sNew, { t: 0 }))) changed = true;
         state.scores[g.id] = sNew;
       }
       scoreStatus = { ok: true, at: Date.now(), err: "" };
@@ -871,7 +892,12 @@
     if (state.tab === "settings") renderSettings();
   }
   function scoreLine(g) {
-    var v = state.scores[g.id]; if (!v || v.st === "pre" || v.st === "nomatch" || !v.a) return "";
+    var v = state.scores[g.id]; if (!v || v.st === "pre" || v.st === "nomatch") return "";
+    if (v.race) {
+      if (v.st === "post") return '<div class="score final"><span class="pill">FINAL</span> ' + (v.lead ? 'Winner: ' + esc(v.lead) + (v.num ? ' (#' + esc(v.num) + ')' : '') : '<span class="lab">Results not posted yet</span>') + '</div>';
+      return '<div class="score live"><span class="pill">LIVE</span> ' + (v.lead ? 'Leader: ' + esc(v.lead) + (v.num ? ' (#' + esc(v.num) + ')' : '') + ' ' : '') + '<span class="lab">· ' + esc(v.det) + '</span></div>';
+    }
+    if (!v.a) return "";
     var txt = esc(v.a.ab) + " " + esc(v.a.sc) + " – " + esc(v.h.ab) + " " + esc(v.h.sc);
     if (v.st === "post") return '<div class="score final"><span class="pill">FINAL</span> ' + txt + (/OT/.test(v.det) ? ' <span class="lab">' + esc(v.det.replace(/^Final\/?/, "")) + '</span>' : '') + '</div>';
     var age = Math.round((Date.now() - v.t) / 1000);

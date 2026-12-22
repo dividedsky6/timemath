@@ -22,6 +22,7 @@ def abbr(sport):
     if m: return m.group(1) + (' MBB' if m.group(2) == "Men's" else ' WBB')
     if s == "Men's College Basketball": return 'MBB'
     if s == "Women's College Basketball": return 'WBB'
+    if s == 'NASCAR': return "NASCAR O'Reilly"   # every CW NASCAR race is an O'Reilly Auto Parts Series race
     return s
 def kind(sport):
     if "Women's" in sport: return 'W'
@@ -45,6 +46,7 @@ for b in blocks:
             sport, teams = m.group(3).strip(), (m.group(4) or '').strip()
             gd = d + datetime.timedelta(days=1) if secs(m.group(1)) < 5 * 3600 else d   # after-midnight shows belong to the next day
             title = abbr(sport) + (': ' + teams if teams else '')
+            if 'Countdown' in teams: title = sport + ': ' + teams
             gid = gd.isoformat() + '-' + slug(teams or sport)
             k = 2
             while gid in ids: gid = gd.isoformat() + '-' + slug(teams or sport) + '-' + str(k); k += 1
