@@ -205,6 +205,8 @@
       streams.filter(function (g) { return gone({ absStart: absStartOf(g), absEnd: absEndOf(g) }); }).length;
     rundownNextEnd = null;
     items.forEach(function (it) { var t = hideAt(it.game.absStart, it.game.absEnd); if (t > now && (rundownNextEnd === null || t < rundownNextEnd)) rundownNextEnd = t; });
+    if (finished && weekOffset >= 0) h += '<div style="margin:8px 2px 0"><button class="btn sm" data-showfin>' +
+      (showFinished ? "Hide finished games" : "Show " + finished + " finished game" + (finished === 1 ? "" : "s") + " (earlier this week)") + '</button></div>';
     if (!showAll && finished === items.length + streams.length) h += '<div class="empty">All of this week\'s CW games are done.<br>Next week starts Monday at 12:00 PM ET. Tap › to look ahead.</div>';
     // Streaming-only games: full cards in time order, but never part of a CW handoff
     var shown = items.concat(streams.map(function (g) {
